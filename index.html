@@ -2120,6 +2120,7 @@
         } else {
           const heavy = last.sets[2] || last.sets[0];
           meta = `פעם קודמת: ${heavy?.weight != null ? wt(heavy.weight, getEffectiveDef(name)) : "—"}`;
+          if (isMainProfile() && name === LEG_PRESS_NAME && isPressHiRepLog(last)) meta += " · תקופת 12-20";
         }
       }
       if (isMainProfile()) { const ed = getEffectiveDef(name); if (ed && ed.abStraight) meta += ` · ${setCountOf(ed)}×${repRange(ed)} עד כשל · ⏱ ${AB_TEMPO}`; }
@@ -2687,6 +2688,12 @@
           if (s[2]) parts.push(`טופ: ${wxr(s[2])}`);
           for (let i = 3; i < s.length; i++) if (s[i]) parts.push(`בק-אוף ${i - 2}: ${wxr(s[i])}`);
           html += parts.join("<br/>");
+          if (isMainProfile() && exerciseName === LEG_PRESS_NAME && isPressHiRepLog(last)) {
+            html += `<div style="margin-top:6px;font-size:0.85rem;">תקופת 12-20 (אחרי שינוי הברך) – מסומן להיסטוריה; ההמלצה הראשונה ל-8-12 מחושבת מ-1RM, בצד השמרני.</div>`;
+            const hv = lastPressHeavyLog();
+            const tw = hv ? getWorkingSet(hv) : null;
+            if (tw && tw.weight != null) html += `<div style="margin-top:6px;font-size:0.85rem;">סט כבד ישן (${formatDate(hv.date)}): ${wt(tw.weight, def)} × ${tw.reps != null ? tw.reps : "—"}</div>`;
+          }
         } else {
           const s = last.sets || [];
           const hs = last.heavySets || 1;
@@ -3726,9 +3733,22 @@
     const BAYESIAN_CURL_NAME = "כפיפה בכבל מאחורי הגוף (באייזיאן)";
     const BAYESIAN_CURL_NOTES = "יד אחת בכל פעם. גב לכבל, היד מאחורי הגוף – מתיחה בראש הארוך. מתיחה מלאה למטה. בלי סופרסט. טווח 10-15, RIR 0-1.";
     const LEG_PRESS_NOTES_V27 = "הורדה של 3 שניות, רגליים גבוה על המשטח ורחב. לא לרדת עד שהאגן מתרומם מהמשענת. עוצרים 1-2 חזרות לפני כשל. כאב בברך עד 3/10 בסדר; אם הכאב חד או מחמיר – מורידים משקל. טווח 12-20: המשקל מותאם לפי 1RM משוער מהטווח הכבד הישן, לא ממשיכים מאותו משקל.";
+    const LEG_PRESS_NOTES_V32 = "הורדה של 3 שניות, רגליים גבוה על המשטח ורחב. לא לרדת עד שהאגן מתרומם מהמשענת. בלי נעילה קשה ובלי לקפוץ. עוצרים 1-2 חזרות לפני כשל. כאב בברך עד 3/10 בסדר. אם הכאב חד או מתגבר – עוצרים ויורדים למשקל של 12-20 חזרות. אם הברך יותר גרועה בבוקר למחרת – מוקדם מדי לחזור לכבד.";
     const LEG_EXT_NOTES_V27 = "לכל רגל, 15-20 חזרות. מתחילים ברגל החלשה. קצב מבוקר, בלי נעילה קשה למעלה. אם כואב – אפשר לקצר את תחתית הטווח. משקל התחלה: כ-45% מהסט הכבד האחרון בשתי הרגליים, מעוגל ל-5 ק״ג (Technogym).";
     function isLegPressDef(def) {
       return isMainProfile() && !!def && (def.name === LEG_PRESS_NAME || def.origName === LEG_PRESS_NAME);
+    }
+    function isPressHiRepLog(e) {
+      if (!e || e.deload || e.light) return false;
+      const v27at = getData().kneeHiRepV27At, v32at = getData().heavyPressV32At;
+      if (v32at && e.date >= v32at) return false;
+      if (v27at && e.date >= v27at) return true;
+      const ws = getWorkingSet(e);
+      return !!(ws && ws.reps != null && ws.reps >= 12);
+    }
+    function lastPressHeavyLog() {
+      const logs = (getData().logs[LEG_PRESS_NAME] || []).filter(e => getWorkingSet(e) && !e.deload && !e.light && !isPressHiRepLog(e));
+      return logs.length ? logs[logs.length - 1] : null;
     }
     function isLegExtSingleDef(def) {
       return isMainProfile() && !!def && (def.name === LEG_EXT_NEW || def.origName === LEG_EXT_NEW);
@@ -3789,22 +3809,57 @@
           explain: (s.explain || "") + ` ← שבוע הורדה (‎-10%): ${wt(w, def)} × ${r}` });
       };
       if (isLegPressDef(def)) {
-        const cutoff = getData().kneeHiRepV27At;
+        const dataNow = getData();
+        const cutoff = dataNow.heavyPressV32At;
+        if (!cutoff) return null; // only after the v32 migration; then first session retargets
         const all = (logs || []).filter(e => getWorkingSet(e));
         const normal = all.filter(e => !e.deload && !e.light);
         const entries = normal.length ? normal : all;
         if (!entries.length) return null;
-        const post = cutoff ? entries.filter(e => !e.deload && !e.light && e.date >= cutoff) : [];
-        if (post.length) return null;
-        const lastE = entries[entries.length - 1];
-        const last = getWorkingSet(lastE);
-        const lo = def.repMin || 12;
-        if (!last || last.weight == null || last.reps == null || last.reps >= lo) return null;
-        const big = e1rmTarget(last.weight, last.reps, lo, def);
-        if (!big || big.weight == null) return null;
-        return wrap({ weight: big.weight, reps: lo, kind: "retarget",
-          rule: "טווח חדש 12-20: המשקל מחושב מכוח משוער (1RM), לא מהמשקל הכבד הישן. קפיצות של 5 ק״ג.",
-          explain: `בפעם הקודמת (טווח כבד): ${wt(last.weight, def)} × ${last.reps} (1RM משוער כ-${wt(big.e1rm, def)}) ← היום בטווח 12-20: ${wt(big.weight, def)} × ${lo}` });
+        const post = entries.filter(e => !e.deload && !e.light && e.date >= cutoff);
+        if (post.length) return null; // after the first 8-12 session, normal progression
+        const v27at = dataNow.kneeHiRepV27At;
+        const hiPeriod = [], heavyPeriod = [];
+        entries.forEach(e => {
+          const ws = getWorkingSet(e);
+          if (!ws || ws.weight == null || ws.reps == null) return;
+          const inHi = (v27at && e.date >= v27at && (!cutoff || e.date < cutoff)) || (!v27at && ws.reps >= 12 && (!cutoff || e.date < cutoff));
+          (inHi ? hiPeriod : heavyPeriod).push({ e, ws });
+        });
+        const inc = (def && def.increment) || 5;
+        const targetReps = 10;
+        const snap = (ws) => {
+          const conv = e1rmToTargetReps(ws.weight, ws.reps, targetReps);
+          let w = Math.floor((conv.raw / inc) + 1e-9) * inc;
+          if (!(w > 0)) w = inc;
+          return { weight: w, e1rm: conv.e1rm, raw: conv.raw, src: ws };
+        };
+        const cands = [];
+        const addPeriod = (arr) => {
+          if (!arr.length) return;
+          cands.push(snap(arr[arr.length - 1].ws));
+          let best = arr[0];
+          arr.forEach(x => {
+            if (e1rmToTargetReps(x.ws.weight, x.ws.reps, targetReps).e1rm > e1rmToTargetReps(best.ws.weight, best.ws.reps, targetReps).e1rm) best = x;
+          });
+          cands.push(snap(best.ws));
+        };
+        addPeriod(hiPeriod);
+        addPeriod(heavyPeriod);
+        if (!cands.length) return null;
+        const picked = cands.reduce((a, b) => a.weight <= b.weight ? a : b);
+        const bits = [];
+        if (heavyPeriod.length) {
+          const w = heavyPeriod[heavyPeriod.length - 1].ws;
+          bits.push(`טווח כבד ישן: ${wt(w.weight, def)} × ${w.reps}`);
+        }
+        if (hiPeriod.length) {
+          const w = hiPeriod[hiPeriod.length - 1].ws;
+          bits.push(`תקופת 12-20: ${wt(w.weight, def)} × ${w.reps}`);
+        }
+        return wrap({ weight: picked.weight, reps: targetReps, kind: "retarget812",
+          rule: "חזרה לטופ 8-12: המשקל הראשון מחושב מ-1RM משוער (מהסטים הכבדים הישנים ומתקופת 12-20, לפי הנמוך), ליעד של כ-10 חזרות, מעוגל מטה לקפיצת המכונה. זה מבחן חזרה – שומרים על הצד השמרני.",
+          explain: (bits.length ? bits.join(" · ") + ` (1RM משוער כ-${wt(picked.e1rm, def)})` : "") + ` ← היום 8-12: ${wt(picked.weight, def)} × ${targetReps}` });
       }
       if (isHiRepExtDef(def)) {
         const cutoff = getData().hiRepExtV31At;
@@ -4817,10 +4872,10 @@
       version: 1,
       workouts: [
         { id: "A", name: "אימון A – רגליים",
-          desc: "לחיצת רגליים (טופ 12-20) • בולגרי • דדליפט רומני • כפיפת ברך בישיבה • פשיטת ברך – חזרות גבוהות • הרחקה לצדדים במכונה",
+          desc: "לחיצת רגליים (טופ 8-12) • בולגרי • דדליפט רומני • כפיפת ברך בישיבה • פשיטת ברך – חזרות גבוהות • הרחקה לצדדים במכונה",
           exercises: [
-            { name: "לחיצת רגליים", equip: "machine", type: "topback", warmups: 2, backoffs: 2, repMin: 12, repMax: 20, increment: 5, origName: "לחיצת רגליים",
-              notes: "הורדה של 3 שניות, רגליים גבוה על המשטח ורחב. לא לרדת עד שהאגן מתרומם מהמשענת. עוצרים 1-2 חזרות לפני כשל. כאב בברך עד 3/10 בסדר; אם הכאב חד או מחמיר – מורידים משקל. טווח 12-20: המשקל מותאם לפי 1RM משוער מהטווח הכבד הישן, לא ממשיכים מאותו משקל." },
+            { name: "לחיצת רגליים", equip: "machine", type: "topback", warmups: 2, backoffs: 2, repMin: 8, repMax: 12, increment: 5, origName: "לחיצת רגליים",
+              notes: "הורדה של 3 שניות, רגליים גבוה על המשטח ורחב. לא לרדת עד שהאגן מתרומם מהמשענת. בלי נעילה קשה ובלי לקפוץ. עוצרים 1-2 חזרות לפני כשל. כאב בברך עד 3/10 בסדר. אם הכאב חד או מתגבר – עוצרים ויורדים למשקל של 12-20 חזרות. אם הברך יותר גרועה בבוקר למחרת – מוקדם מדי לחזור לכבד." },
             { name: "לאנץ' בולגרי", equip: "db", type: "simple", setCount: 2, warmups: 0, repMin: 8, repMax: 12, increment: 2, rir: "1-2", origName: "לאנץ' בולגרי",
               notes: "2 סטים לכל רגל. משקולות ביד, צעד ארוך, נטייה קלה קדימה (דגש על הישבן)." },
             { name: "דדליפט רומני", equip: "barbell", type: "topback", warmups: 2, backoffs: 2, repMin: 6, repMax: 10, increment: 5, rir: "1-2",
@@ -5531,7 +5586,7 @@
       h += `<div class="section-title">שיטות הביצוע</div><div class="card g-text">
         <h4>טופ + בק-אוף</h4>
         <ul><li>קודם 2 סטי חימום (לא חובה לרשום): כ-50% × 10, ואז כ-75% × 5.</li>
-        <li><b>סט טופ אחד:</b> 6-10 חזרות (בלחיצת רגליים: 12-20, משקל מותאם מ-1RM משוער), 0-1 חזרות לפני כשל (בשבועות 1-2: 2 לפני כשל; בלחיצת רגליים עוצרים 1-2 לפני כשל).</li>
+        <li><b>סט טופ אחד:</b> 6-10 חזרות (בלחיצת רגליים: 8-12), 0-1 חזרות לפני כשל (בשבועות 1-2: 2 לפני כשל; בלחיצת רגליים עוצרים 1-2 לפני כשל).</li>
         <li><b>סטי בק-אוף:</b> מורידים 10-15% מהמשקל של הטופ של היום, עוצרים 1-2 חזרות לפני כשל – בדרך כלל יוצא 8-12 חזרות.</li>
         <li>האפליקציה מחשבת לבד את משקל הבק-אוף לפי מה שהקלדת בטופ, ואת ההתקדמות לפי הטופ בלבד.</li></ul>
         <h4>כבד + דרופים</h4>
@@ -5607,7 +5662,7 @@
       h += `<div class="section-title">הערות</div><div class="card g-text"><ul>
         <li>עדיף לשמור על הסדר: A בראשון ורביעי, B בשני וחמישי, C בשלישי ושישי – כך התאומים והבטן יוצאים 3 פעמים בשבוע כל אחד.</li>
         <li>אין זמן? מוותרים על התרגיל האחרון (פטישים / פשיטה בפולי / הרחקה במכונה) או עושים דרופ אחד במקום שניים. <b>לא</b> מוותרים על הרחקות לצדדים ועל ירך אחורית.</li>
-        <li>לחיצת רגליים: טופ 12-20, הורדה של 3 שניות, רגליים גבוה על המשטח ורחב, בלי לרדת עד שהאגן מתרומם. עוצרים 1-2 חזרות לפני כשל. כאב עד 3/10 בסדר; כאב חד או מחמיר – מורידים משקל. פשיטת ברך – חזרות גבוהות (שתי רגליים, 20-30, משקל קל). הורדה 2-3 שנ׳, סחיטה 1 שנ׳ למעלה. כאב עד 3/10 בסדר; כאב חד – עוצרים. אפשר לקצר לטווח ללא כאב.</li>
+        <li>לחיצת רגליים: חזרה לטופ 8-12 (כמו לפני תקופת 12-20), הורדה של 3 שניות, רגליים גבוה על המשטח ורחב, בלי נעילה ובלי לקפוץ, בלי לרדת עד שהאגן מתרומם. עוצרים 1-2 חזרות לפני כשל. כאב עד 3/10 בסדר; אם הכאב חד או מתגבר – עוצרים ויורדים למשקל של 12-20 חזרות. אם הברך יותר גרועה בבוקר למחרת – מוקדם מדי לחזור לכבד. פשיטת ברך – חזרות גבוהות (שתי רגליים, 20-30, משקל קל). הורדה 2-3 שנ׳, סחיטה 1 שנ׳ למעלה. כאב עד 3/10 בסדר; כאב חד – עוצרים. אפשר לקצר לטווח ללא כאב.</li>
         <li>השמות הקיימים נשמרו כדי שההיסטוריה וההמלצות יימשכו. "כפיפת ברך במכונה" – מומלץ בישיבה.</li></ul></div>`;
       box.innerHTML = h;
     }
@@ -5946,6 +6001,38 @@
       }
       return true;
     }
+    function migrateHeavyPressV32() {
+      try {
+        if (!isMainProfile()) return;
+        const data = getData();
+        if (data.heavyPressV32 || data.programSource !== RESEARCH_PROGRAM_ID) return;
+        if (data.program && Array.isArray(data.program.workouts)) {
+          const prog = normalizeProgram(data.program) || data.program;
+          if (prog) {
+            (prog.workouts.concat(Array.isArray(prog.accessories) ? prog.accessories : [])).forEach(g => {
+              (g.exercises || []).forEach(x => {
+                if (x.name === LEG_PRESS_NAME || x.origName === LEG_PRESS_NAME) {
+                  x.type = "topback";
+                  x.warmups = 2;
+                  x.backoffs = 2;
+                  x.repMin = 8;
+                  x.repMax = 12;
+                  x.increment = 5;
+                  if (!x.equip) x.equip = "machine";
+                  x.notes = LEG_PRESS_NOTES_V32;
+                }
+              });
+              if (g.desc) g.desc = g.desc.replace(/לחיצת רגליים \(טופ 12-20\)/g, "לחיצת רגליים (טופ 8-12)");
+            });
+            data.program = prog;
+          }
+        }
+        data.heavyPressV32 = true;
+        if (!data.heavyPressV32At) data.heavyPressV32At = new Date().toISOString();
+        saveData(data);
+      } catch (e) { console.warn("heavy press v32 migration failed", e); }
+    }
+
     function migrateMainHiRepExtBayesV31() {
       try {
         if (!isMainProfile()) return;
@@ -6726,6 +6813,7 @@
     migrateFriendNoSupersetV29();
     migrateCalfVolumeV30();
     migrateMainHiRepExtBayesV31();
+    migrateHeavyPressV32();
     try { localStorage.removeItem(K("abTempoStage_v1")); } catch (e) {} // v16/v17 tempo stages retired in v18
     requestPersistentStorage();
     applySavedBackground();
