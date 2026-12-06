@@ -2097,6 +2097,12 @@
       const last = getLastPerformance(name);
       const done = sessionCompleted.has(name) || loggedToday(name);
       let meta = "עדיין אין נתונים";
+      if (!last && isMainProfile() && name === AB_CABLE_NAME) {
+        const olds = machineAbLogs().filter(e => !e.deload && !e.light);
+        const tw = olds.length ? getWorkingSet(olds[olds.length - 1]) : null;
+        if (tw && tw.weight != null) meta = `פעם קודמת במכונה: ${wt(tw.weight, {equip:'machine_lb', unit:'lb'})} × ${tw.reps != null ? tw.reps : "—"} (לא להמלצה) · התחלה: משקל לכ-20 חזרות`;
+        else meta = "אין היסטוריה בכבל – מתחילים ממשקל שמרני לכ-20 חזרות";
+      }
       if (!last && isMainProfile() && (name === LEG_EXT_HI || name === LEG_EXT_NEW)) {
         const two = twoLegExtLogs().filter(e => !e.deload && !e.light);
         const tw = two.length ? getWorkingSet(two[two.length - 1]) : null;
@@ -2718,9 +2724,26 @@
           const prior = priorExtHistoryHtml(def);
           if (prior) html += `<div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);">${prior}</div>`;
         }
+        if (isMainProfile() && exerciseName === AB_CABLE_NAME) {
+          const olds = machineAbLogs().filter(e => !e.deload && !e.light);
+          if (olds.length) {
+            const lastM = olds[olds.length - 1], tw = getWorkingSet(lastM);
+            html += `<div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border);"><strong>פעם קודמת במכונה (${formatDate(lastM.date)})</strong><br/>` +
+              (tw && tw.weight != null ? `סט כבד: ${wt(tw.weight, {equip:'machine_lb', unit:'lb'})} × ${tw.reps != null ? tw.reps : "—"}<br/>` : "") +
+              `<div style="margin-top:4px;font-size:0.85rem;">הלוגים של כפיפת הבטן במכשיר נשמרו תחת השם הישן ולא נכנסים להמלצת המשקל בכבל. מתחילים שמרנית ממשקל של כ-20 חזרות.</div></div>`;
+          }
+        }
         prevDiv.innerHTML = html;
       } else if (isMainProfile() && isHiRepExtName(exerciseName) && (twoLegExtLogs().length || singleLegExtLogs().length)) {
         prevDiv.innerHTML = priorExtHistoryHtml(def) || "אין נתונים קודמים לתרגיל זה";
+      } else if (isMainProfile() && exerciseName === AB_CABLE_NAME && machineAbLogs().length) {
+        const olds = machineAbLogs().filter(e => !e.deload && !e.light);
+        const lastM = olds.length ? olds[olds.length - 1] : machineAbLogs()[machineAbLogs().length - 1];
+        const tw = lastM ? getWorkingSet(lastM) : null;
+        let html = `<strong>פעם קודמת במכונה (${formatDate(lastM.date)})</strong><br/>`;
+        if (tw && tw.weight != null) html += `סט כבד: ${wt(tw.weight, {equip:'machine_lb', unit:'lb'})} × ${tw.reps != null ? tw.reps : "—"}<br/>`;
+        html += `<div style="margin-top:4px;font-size:0.85rem;">הלוגים של כפיפת הבטן במכשיר נשמרו תחת השם הישן ולא נכנסים להמלצת המשקל בכבל. מתחילים שמרנית ממשקל של כ-20 חזרות.</div>`;
+        prevDiv.innerHTML = html;
       } else if (isMainProfile() && exerciseName === LEG_EXT_NEW && twoLegExtLogs().length) {
         const two = twoLegExtLogs();
         const lastTwo = two[two.length - 1];
@@ -3900,6 +3923,8 @@
     function computeSuggestion(logs, def, opts) {
       if (isMeasureType(def.type)) return measureSuggestion(logs, def, opts);
       if (isWideCableRow(def) && !(logs || []).some(e => getWorkingSet(e))) return wideRowEstimate(def, { deload: !!(opts && opts.deload) });
+      const cableStart = cableCrunchFirstSuggestion(logs, def, opts);
+      if (cableStart) return cableStart;
       if (def.abStraight && !(opts && opts.deload)) return abStraightSuggestion(logs, def);
       const kneeS = kneeFirstSuggestion(logs, def, opts);
       if (kneeS) return kneeS;
@@ -4926,8 +4951,8 @@
       ],
       accessories: [
         { id: "abs", name: "בטן", desc: null, exercises: [
-          { name: "כפיפת בטן במכשיר", equip: "machine_lb", unit: "lb", type: "normal", warmups: 1, drops: 1, repMin: 10, repMax: 15, increment: 15, stackStart: 25, stackPlates: 11, origName: "כפיפת בטן במכשיר",
-            notes: "מכונת Paramount בליברות: סטק 25–190 (קפיצות של 15). כבד + דרופ אחד. מעגלים את הגב, נושפים בירידה." },
+          { name: "כפיפת בטן בכבל בכריעה", equip: "cable", type: "normal", warmups: 1, drops: 2, repMin: 12, repMax: 20, increment: 2.5, rir: "0-1", origName: "כפיפת בטן בכבל בכריעה",
+            notes: "חבל מגלגלת גבוהה (גבוה – אתה 1.84 מ׳). כורע במרחק של כ-0.5–1 מ׳ מהמכונה. הידיים קבועות לצדדי הראש / עצמות הבריח, כמו רצועות תיק. האגן נשאר גבוה מעל הברכיים (סוחטים ישבן, בלי לשבת אחורה). מגלגלים את עמוד השדרה למטה ופנימה (צלעות לאגן, הגב התחתון מתעגל). סחיטה 1 שנ׳, חזרה 2–3 שנ׳ עד יישור ומתיחה מלאה. נושפים בכיווץ. בלי למשוך עם הידיים, ובלי רק להוריד את הראש. משקל בינוני, בלי כיפוף כבד מאוד של עמוד השדרה. דרופים כ-25–30% עד כשל." },
           { name: "הרמות רגליים במתח", equip: "bw", type: "max", setCount: 2, warmups: 0, repMin: 6, repMax: 15, increment: 2.5, origName: "הרמות רגליים במתח",
             notes: "עד כשל טכני, בלי נדנוד. מעל 15 חזרות – מוסיפים קושי." }
         ] },
@@ -5080,11 +5105,40 @@
 
     // v18: Paramount ab crunch (main profile only) → 3 hard straight sets of 12-20 @ RIR 0-1,
     // last set to failure + 5-8 stretched half-reps; controlled tempo; double progression (+1 plate when all sets hit 20).
-    const AB_NAME = "כפיפת בטן במכשיר";
+    const AB_NAME = "כפיפת בטן במכשיר"; // pre-v33 machine crunch (logs kept under this name)
+    const AB_CABLE_NAME = "כפיפת בטן בכבל בכריעה";
+    const AB_CABLE_NOTES = "חבל מגלגלת גבוהה (גבוה – אתה 1.84 מ׳). כורע במרחק של כ-0.5–1 מ׳ מהמכונה. הידיים קבועות לצדדי הראש / עצמות הבריח, כמו רצועות תיק. האגן נשאר גבוה מעל הברכיים (סוחטים ישבן, בלי לשבת אחורה). מגלגלים את עמוד השדרה למטה ופנימה (צלעות לאגן, הגב התחתון מתעגל). סחיטה 1 שנ׳, חזרה 2–3 שנ׳ עד יישור ומתיחה מלאה. נושפים בכיווץ. בלי למשוך עם הידיים, ובלי רק להוריד את הראש. משקל בינוני, בלי כיפוף כבד מאוד של עמוד השדרה. דרופים כ-25–30% עד כשל.";
     const AB_TEMPO = "\u20661-1-2/3\u2069";
     const AB_TEMPO_WORDS = "1 שנ׳ למטה לכיווץ (חזה לכיוון הירכיים) · 1 שנ׳ סחיטה בכיווץ · 2-3 שנ׳ חזרה מבוקרת למעלה למתיחה מלאה, בלי שהסטק נוגע";
     function isAbStraightExercise(def) {
       return !!def && isMainProfile() && (def.type === "normal" || def.type === "simple") && (def.name === AB_NAME || def.origName === AB_NAME) && !!stackWeights(def);
+    }
+    function isCableCrunchDef(def) {
+      return !!def && isMainProfile() && (def.name === AB_CABLE_NAME || def.origName === AB_CABLE_NAME);
+    }
+    function machineAbLogs() {
+      return (getData().logs[AB_NAME] || []).filter(e => e && (getWorkingSet(e) || (e.sets || []).some(Boolean)));
+    }
+    function cableCrunchDefFrom(prev) {
+      const d = Object.assign({}, prev || {}, {
+        name: AB_CABLE_NAME, origName: AB_CABLE_NAME, equip: "cable", type: "normal",
+        warmups: 1, drops: 2, repMin: 12, repMax: 20, increment: 2.5, rir: "0-1", notes: AB_CABLE_NOTES
+      });
+      delete d.unit; delete d.stackStart; delete d.stackPlates; delete d.stack; delete d.abStraight; delete d.setCount; delete d.heavySets; delete d.backoffs;
+      return d;
+    }
+    function cableCrunchFirstSuggestion(logs, def, opts) {
+      if (!isCableCrunchDef(def)) return null;
+      const has = (logs || []).some(e => getWorkingSet(e) && !e.deload && !e.light);
+      if (has) return null;
+      const rule = "אין המרה אמינה ממשקל מכונת הבטן לכבל. בוחרים משקל שמרני שאפשר לעשות בו כ-20 חזרות נקיות (RIR 0-1). אחרי הסשן הראשון ההתקדמות רגילה. חימום ודרופים מחושבים לפי המשקל שהוזן.";
+      const rec = { weight: null, reps: 20, kind: "start", rule, explain: "מתחילים שמרנית: משקל לכ-20 חזרות נקיות. לוגים של המכונה נשמרו ולא נכנסים להמלצה." };
+      if (opts && opts.deload) {
+        rec.kind = "deload";
+        rec.rule = "שבוע הורדה: עדיין בלי המרה מהמכונה – משקל קל לכ-20 חזרות, פחות סטים, RIR 3-4.";
+        rec.explain = rec.explain + " שבוע הורדה: בלי להתקדם.";
+      }
+      return rec;
     }
     function abStraightDef(def, o) {
       if (!isAbStraightExercise(def) || (o && o.type != null && o.type !== "simple")) return def;
@@ -5637,7 +5691,7 @@
         <li>💪 פשיטה מעל הראש: במקום המשקולת (כאב בצד הפנימי של מרפק ימין) – פשיטה מעל הראש בכבל עם חבל, גב לכבל. אותם סטים ואותו מקום באימון B; התקדמות מתחילה מחדש (ההיסטוריה של המשקולת נשמרת בשם הישן). כאב עד 2-3 מתוך 10 ולא מחמיר למחרת – אחרת עוברים לקטאנה ביד אחת בכבל.</li>
         <li>🦵 תאומים בעדיפות: זו הנקודה החלשה, לכן בימי התאומים (ראשון, שלישי, חמישי) הם הראשונים באימון – לפני התרגיל הראשי, כשאתה הכי רענן. בעמידה (ברך ישרה): 2 סטים כבדים בטווח מלא + 2 דרופים + סט אחרון של חצאי חזרות במתיחה (עקב למטה עד הסוף, עולה רק עד כף רגל ישרה, RIR 0-1; Kassiano et al. 2023) – הסט האחרון לא נכנס להתקדמות. בישיבה נשאר 1 כבד + 2 דרופים. בסה״כ כ-18 סטים בשבוע, 12 ברך ישרה / 6 ישיבה (יחס 2:1). הורדה 2-3 שנ׳, בלי לקפוץ, עצירה 2 שנ׳ במתיחה, RIR 0-1. לא מוסיפים אימון רביעי – רק סדר, נפח ואיכות.</li>
         <li>📏 פעם בחודש: מודדים היקף תאומים (אותו מקום על השוק, אותה שעה ביום) כדי לעקוב אחרי הגדילה.</li>
-        <li>⏱ כפיפת בטן במכשיר: חימום, ואז 3 סטים ישרים וקשים של 12-20 חזרות (RIR 0-1); בסט האחרון עד כשל מלא + 5-8 חצאי חזרות בחצי העליון. טמפו 1-1-2/3: 1 שנ׳ למטה לכיווץ (חזה לכיוון הירכיים), 1 שנ׳ סחיטה, 2-3 שנ׳ חזרה מבוקרת למעלה למתיחה מלאה בלי שהסטק נוגע. הישבן דבוק למושב, דוחפים את הכריות עם החזה ולא עם הידיים, מגלגלים את הגב למטה חוליה אחר חוליה ונושפים בכיווץ. כשכל הסטים מגיעים ל-20 – פלטה אחת למעלה (עד 190). למה: קרבה לכשל + טווח מלא + עומס שעולה בונים שריר יותר מטמפו קיצוני.</li>
+        <li>כפיפת בטן בכבל בכריעה (במקום המכונה, אותם ימים: שני, רביעי ושישי): חימום אחד, סט כבד אחד של 12-20 חזרות במשקל בינוני (RIR 0-1; בלי כיפוף כבד מאוד של עמוד השדרה), ואז 2 דרופים של כ-25-30% עד כשל. חבל מגלגלת גבוהה (גבוה – אתה 1.84 מ׳), כריעה כ-0.5-1 מ׳ מהמכונה, ידיים קבועות לצדדי הראש/הבריח כמו רצועות תיק, האגן גבוה מעל הברכיים (סוחטים ישבן, בלי לשבת אחורה), מגלגלים את הגב למטה ופנימה (צלעות לאגן), סחיטה 1 שנ׳, חזרה 2-3 שנ׳ למתיחה מלאה, נושפים בכיווץ, בלי למשוך עם הידיים ובלי רק להוריד את הראש. אין המרה אמינה ממשקל המכונה – מתחילים שמרנית ממשקל של כ-20 חזרות נקיות. הלוגים הישנים נשמרו תחת השם הישן.</li>
         <li>📉 אחוז הבק-אוף מותאם לכל תרגיל (12.5% בהתחלה, בין 7.5% ל-25%): אם בפעם הקודמת יצא מתחת לטווח – מורידים יותר (+2.5%, או +5% אם חסרו 2+ חזרות); מעל הטווח – מורידים פחות (‎-2.5%).</li>
         <li>אימונים של שבוע ההורדה לא נחשבים בחישוב ההתקדמות.</li></ul></div>`;
 
@@ -5655,7 +5709,7 @@
         ["כתף אמצעית", "הרחקה ב-A 2, ב-B 2, ב-C 2", "12", "10-12+"], ["כתף אחורית", "הרחקה אופקית 2 + עקיף מחתירות", "9", "8-12"],
         ["כתף קדמית", "עקיף: באנץ', מקבילים", "5", "מספיק"], ["תלת-ראשי", "2 פשיטות × 2 + עקיף", "13", "10-16"],
         ["דו-ראשי", "פריצ'ר 2, באייזיאן 2, פטישים 2 + עקיף", "19", "10-16"], ["ישבן", "עקיף: לחיצה, בולגרי, דדליפט רומני", "8-10", "~8-12"],
-        ["זוקפי גב", "דדליפט רומני 3", "6", "מספיק"], ["תאומים", "עמידה 4 (2 כבד + 2 דרופים + סט חצאי חזרות) · ישיבה 2, 3 פעמים בשבוע", "18 (12/6)", "10-15"], ["בטן", "כפיפה + הרמות, 3 פעמים בשבוע", "10.5", "8-12"]
+        ["זוקפי גב", "דדליפט רומני 3", "6", "מספיק"], ["תאומים", "עמידה 4 (2 כבד + 2 דרופים + סט חצאי חזרות) · ישיבה 2, 3 פעמים בשבוע", "18 (12/6)", "10-15"], ["בטן", "כפיפה בכבל בכריעה (1 כבד + 2 דרופים) + הרמות, 3 פעמים בשבוע", "12", "8-12"]
       ]) + `<p class="g-muted">ספירה: טופ/בק-אוף/סט כבד = 1, דרופ = 0.5, חימום = 0, עקיף = חצי. עד 7 סטים לשריר באימון (מתחת לסף של כ-11). בערך 15-18 סטים קשים לאימון + 4-6 בתוספת.</p>
         <p class="g-muted">לעומת התוכנית הקודמת: כתף אמצעית 4 ← 12, גב 8 ← 14, ירך אחורית 7 ← 10, כתף אחורית 6 ← 9.</p></div>`;
 
@@ -6001,6 +6055,42 @@
       }
       return true;
     }
+    function migrateMainCableCrunchV33() {
+      try {
+        if (!isMainProfile()) return;
+        const data = getData();
+        if (data.cableCrunchV33 || data.programSource !== RESEARCH_PROGRAM_ID) return;
+        if (data.program && Array.isArray(data.program.workouts)) {
+          const prog = normalizeProgram(data.program) || data.program;
+          if (prog) {
+            (prog.workouts.concat(Array.isArray(prog.accessories) ? prog.accessories : [])).forEach(g => {
+              (g.exercises || []).forEach((x, i) => {
+                const n = x.name || "", o = x.origName || "";
+                if (n === AB_NAME || o === AB_NAME || n === AB_CABLE_NAME || o === AB_CABLE_NAME) {
+                  g.exercises[i] = cableCrunchDefFrom(x);
+                }
+              });
+              if (g.desc) g.desc = g.desc.replace(/כפיפת בטן במכשיר/g, AB_CABLE_NAME);
+            });
+            data.program = prog;
+            try {
+              const orders = readSessionOrders();
+              Object.keys(orders).forEach(k => {
+                if (Array.isArray(orders[k])) orders[k] = orders[k].map(n => n === AB_NAME ? AB_CABLE_NAME : n);
+              });
+              writeSessionOrders(orders);
+              const ov = readSessionOverrides();
+              if (ov[AB_NAME]) { ov[AB_CABLE_NAME] = Object.assign({}, ov[AB_CABLE_NAME] || {}, ov[AB_NAME]); delete ov[AB_NAME]; }
+              writeSessionOverrides(ov);
+            } catch (e2) {}
+          }
+        }
+        data.cableCrunchV33 = true;
+        if (!data.cableCrunchV33At) data.cableCrunchV33At = new Date().toISOString();
+        saveData(data);
+      } catch (e) { console.warn("cable crunch v33 migration failed", e); }
+    }
+
     function migrateHeavyPressV32() {
       try {
         if (!isMainProfile()) return;
@@ -6814,6 +6904,7 @@
     migrateCalfVolumeV30();
     migrateMainHiRepExtBayesV31();
     migrateHeavyPressV32();
+    migrateMainCableCrunchV33();
     try { localStorage.removeItem(K("abTempoStage_v1")); } catch (e) {} // v16/v17 tempo stages retired in v18
     requestPersistentStorage();
     applySavedBackground();
