@@ -898,7 +898,7 @@
     body.theme-maccabi .stopwatch .sw-time { color: #FCD116; }
     body.theme-maccabi .friend-prog-toggle { background: rgba(0, 51, 141, 0.55); border-color: #FCD116; }
 
-    /* ===== V35: Ohad's profile – FC Barcelona colors; the crest is a big backdrop behind the home header ===== */
+    /* ===== V35/V36: Ohad's profile – FC Barcelona colors; crest is the full-app background (same mechanism as the main profile) plus a matching home header ===== */
     .profile-choice.barca { background: linear-gradient(100deg, #A50044 0 38%, #EDBB00 38% 42%, #004D98 42% 100%); color: #fff; border-color: #EDBB00; }
     .profile-choice.barca .pc-name { color: #EDBB00; text-shadow: 0 1px 2px #0a1233; }
     .profile-choice.barca .pc-sub { color: #fff; text-shadow: 0 1px 2px #0a1233; }
@@ -907,12 +907,21 @@
       --success: #3ddc84; --text: #fff; --text-muted: #b7c3e4; --border: rgba(237, 187, 0, 0.28);
       --light-set: #8aa0c8; --heavy-set: #EDBB00; --drop-set: #e0306f; --max-set: #EDBB00;
       --color-a: #EDBB00; --color-b: #4f8fe0; --color-c: #e0306f;
-      background-image: none !important; background-color: #050a1f;
+      /* same mechanism as the main profile: picture on the body, fixed/centered, light veil on ::before so cards stay readable.
+         contain (not cover) so the almost-square crest is not cropped on a tall phone; Barça navy/blue sits around it. */
+      background-color: #050a1f;
+      background-image: url("crest-fcb.svg"), radial-gradient(ellipse at 50% 42%, rgba(0, 77, 152, 0.85) 0%, #050a1f 72%) !important;
+      background-position: center, center;
+      background-size: contain, cover;
+      background-repeat: no-repeat, no-repeat;
+      background-attachment: fixed, fixed;
     }
     body.theme-barca::before {
-      background:
-        repeating-linear-gradient(90deg, #A50044 0 14px, #004D98 14px 28px) top / 100% 7px no-repeat,
-        radial-gradient(ellipse at 50% -10%, rgba(0, 77, 152, 0.75), #050a1f 68%);
+      background-color: rgba(0, 0, 0, 0.06);
+      background-image: repeating-linear-gradient(90deg, #A50044 0 14px, #004D98 14px 28px);
+      background-size: 100% 7px;
+      background-position: top;
+      background-repeat: no-repeat;
     }
     body.theme-barca header {
       position: relative; overflow: hidden; isolation: isolate;
@@ -940,8 +949,12 @@
     body.theme-barca .btn-primary { color: #0a1233; }
     body.theme-barca .btn-outline { background: rgba(0, 77, 152, 0.4); border-color: rgba(237, 187, 0, 0.5); color: #EDBB00; }
     body.theme-barca .workout-btn, body.theme-barca .card, body.theme-barca .stat-box, body.theme-barca .day-info, body.theme-barca .prev-info {
-      background: rgba(13, 24, 56, 0.9); border-color: rgba(237, 187, 0, 0.28);
+      background: rgba(13, 24, 56, 0.92); border-color: rgba(237, 187, 0, 0.28);
     }
+    body.theme-barca .howto-box { background: rgba(13, 24, 56, 0.92); border-color: rgba(237, 187, 0, 0.35); }
+    body.theme-barca .howto-notes { color: #fde68a; border-top-color: rgba(237, 187, 0, 0.22); }
+    body.theme-barca .detail-sets, body.theme-barca .day-detail-card { background: rgba(13, 24, 56, 0.92); }
+    body.theme-barca .section-title { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
     body.theme-barca .workout-btn:active { background: rgba(0, 77, 152, 0.9); }
     body.theme-barca .workout-btn.next { border-color: #EDBB00; }
     body.theme-barca .workout-btn h2, body.theme-barca .suggest-main b { color: #EDBB00; }
