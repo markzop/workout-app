@@ -1407,17 +1407,17 @@
         <span class="pc-sub">תוכנית 6 ימים · עיצוב כהה</span>
       </button>
       <button class="btn profile-choice pastel" id="choose-p2" onclick="chooseProfile('p2')">
-        <span class="pc-name" id="choose-p2-name">הפרופיל שלה</span>
+        <span class="pc-name" id="choose-p2-name">הפרופיל של דיאנה</span>
         <span class="pc-sub">ישבן · ליבה · גמישות · כושר · סבב 4 אימונים · עיצוב פסטל</span>
       </button>
-      <label class="form-label" for="chooser-p2-name">השם של הפרופיל שלה (אפשר לשנות)</label>
-      <input type="text" id="chooser-p2-name" class="form-input" maxlength="40" autocomplete="off" value="הפרופיל שלה" oninput="document.getElementById('choose-p2-name').textContent = this.value.trim() || 'הפרופיל שלה'" />
+      <label class="form-label" for="chooser-p2-name">השם של הפרופיל של דיאנה (אפשר לשנות)</label>
+      <input type="text" id="chooser-p2-name" class="form-input" maxlength="40" autocomplete="off" value="הפרופיל של דיאנה" oninput="document.getElementById('choose-p2-name').textContent = this.value.trim() || 'הפרופיל של דיאנה'" />
       <button class="btn profile-choice maccabi" id="choose-p3" onclick="chooseProfile('p3')">
-        <span class="pc-name" id="choose-p3-name">החבר</span>
+        <span class="pc-name" id="choose-p3-name">הפרופיל של סער</span>
         <span class="pc-sub">פול באדי 3 ימים / עליון-תחתון · עיצוב מכבי ת״א</span>
       </button>
-      <label class="form-label" for="chooser-p3-name">השם של פרופיל החבר (אפשר לשנות)</label>
-      <input type="text" id="chooser-p3-name" class="form-input" maxlength="40" autocomplete="off" value="החבר" oninput="document.getElementById('choose-p3-name').textContent = this.value.trim() || 'החבר'" />
+      <label class="form-label" for="chooser-p3-name">השם של הפרופיל של סער (אפשר לשנות)</label>
+      <input type="text" id="chooser-p3-name" class="form-input" maxlength="40" autocomplete="off" value="הפרופיל של סער" oninput="document.getElementById('choose-p3-name').textContent = this.value.trim() || 'הפרופיל של סער'" />
     </div>
   </div>
 
@@ -1467,17 +1467,42 @@
     const ACTIVE_PROFILE_KEY = "workoutActiveProfile_v1";
     const PROFILE_DEFAULTS = {
       main: { id: "main", prefix: "", name: "הפרופיל הראשי", title: "", theme: "dark", rotation: false, feminine: false, kind: "default" },
-      p2: { id: "p2", prefix: "p2:", name: "הפרופיל שלה", title: "", theme: "pastel", rotation: true, feminine: true, kind: "partner" },
-      p3: { id: "p3", prefix: "p3:", name: "החבר", title: "", theme: "maccabi", rotation: true, feminine: false, kind: "friend" }
+      p2: { id: "p2", prefix: "p2:", name: "הפרופיל של דיאנה", title: "", theme: "pastel", rotation: true, feminine: true, kind: "partner" },
+      p3: { id: "p3", prefix: "p3:", name: "הפרופיל של סער", title: "", theme: "maccabi", rotation: true, feminine: false, kind: "friend" }
     };
     const THEME_IDS = { dark: 1, pastel: 1, maccabi: 1 };
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     let profilesCache = null;
+    const PROFILE_OLD_NAMES = {
+      main: ["מארק"],
+      p2: ["שלה", "הפרופיל שלה"],
+      p3: ["החבר"]
+    };
+    const PROFILE_OLD_TITLES = {
+      p2: ["🌸 האימונים שלי"],
+      p3: ["🏀 האימונים של החבר"]
+    };
+    function migrateStoredProfileNames(saved) {
+      if (!saved || typeof saved !== "object") return false;
+      let changed = false;
+      Object.keys(PROFILE_DEFAULTS).forEach(id => {
+        const s = saved[id];
+        if (!s || typeof s !== "object") return;
+        const n = typeof s.name === "string" ? s.name.trim() : "";
+        if (n && (PROFILE_OLD_NAMES[id] || []).indexOf(n) >= 0) { s.name = PROFILE_DEFAULTS[id].name; changed = true; }
+        const t = typeof s.title === "string" ? s.title.trim() : "";
+        if (t && (PROFILE_OLD_TITLES[id] || []).indexOf(t) >= 0) { s.title = ""; changed = true; }
+      });
+      return changed;
+    }
     function readProfiles() {
       if (profilesCache) return profilesCache;
       let saved = null;
       try { saved = JSON.parse(lsGet(PROFILES_KEY) || "null"); } catch (e) {}
       if (!saved || typeof saved !== "object") saved = {};
+      if (migrateStoredProfileNames(saved)) {
+        try { localStorage.setItem(PROFILES_KEY, JSON.stringify(saved)); } catch (e) {}
+      }
       const out = {};
       Object.keys(PROFILE_DEFAULTS).forEach(id => {
         const d = PROFILE_DEFAULTS[id];
@@ -6548,10 +6573,10 @@
       const p = activeProfile();
       const h1 = document.getElementById("home-title"), sub = document.getElementById("home-subtitle");
       if (p.kind === "partner") {
-        h1.textContent = p.title || "🌸 האימונים שלי";
+        h1.textContent = p.title || "🌸 האימונים של דיאנה";
         sub.textContent = "ישבן · ליבה · גמישות · כושר";
       } else if (p.kind === "friend") {
-        h1.textContent = p.title || "🏀 האימונים של החבר";
+        h1.textContent = p.title || "🏀 האימונים של סער";
         sub.textContent = friendProgramMode() === "ul" ? "עליון / תחתון · 2 או 4 אימונים בשבוע" : "פול באדי · 3 אימונים בשבוע";
       } else {
         h1.textContent = p.title || "💪 אימונים שלי";
@@ -6826,7 +6851,7 @@
       const ulMode = friendProgramMode() === "ul";
       const ul = items => `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
       let h = `<div class="card">
-        <p>תוכנית לחבר – מתאמן טבעי עם ניסיון, בלי פציעות, בחדר כושר. כל אימון כ-<b>60 דק׳</b>.</p>
+        <p>תוכנית לפרופיל של סער – מתאמן טבעי עם ניסיון, בלי פציעות, בחדר כושר. כל אימון כ-<b>60 דק׳</b>.</p>
         <p class="g-muted">שתי תוכניות עם אותה היסטוריית תרגילים (אותו שם = אותה התקדמות): <b>פול באדי 3 ימים</b> (ברירת מחדל) ו<b>עליון / תחתון</b> לשבוע של 2 או 4 אימונים. מחליפים במסך הראשי.</p>
         ${c ? `<p style="margin-top:8px;"><b>${esc(cycleTitleText(c))}</b><br/><span class="g-muted">${esc(cycleSummaryText(c))}</span></p>` : ""}
         ${rot.nextId ? `<p style="margin-top:8px;">האימון הבא בתור: <b>${esc(rotationLabel(rot.nextId, prog))}</b></p>` : ""}
