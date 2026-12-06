@@ -898,6 +898,79 @@
     body.theme-maccabi .stopwatch .sw-time { color: #FCD116; }
     body.theme-maccabi .friend-prog-toggle { background: rgba(0, 51, 141, 0.55); border-color: #FCD116; }
 
+    /* ===== V35: Ohad's profile – FC Barcelona colors; the crest is a big backdrop behind the home header ===== */
+    .profile-choice.barca { background: linear-gradient(100deg, #A50044 0 38%, #EDBB00 38% 42%, #004D98 42% 100%); color: #fff; border-color: #EDBB00; }
+    .profile-choice.barca .pc-name { color: #EDBB00; text-shadow: 0 1px 2px #0a1233; }
+    .profile-choice.barca .pc-sub { color: #fff; text-shadow: 0 1px 2px #0a1233; }
+    body.theme-barca {
+      --bg: #050a1f; --card: #0d1838; --card2: #13224c; --primary: #EDBB00; --primary-dark: #c99f00;
+      --success: #3ddc84; --text: #fff; --text-muted: #b7c3e4; --border: rgba(237, 187, 0, 0.28);
+      --light-set: #8aa0c8; --heavy-set: #EDBB00; --drop-set: #e0306f; --max-set: #EDBB00;
+      --color-a: #EDBB00; --color-b: #4f8fe0; --color-c: #e0306f;
+      background-image: none !important; background-color: #050a1f;
+    }
+    body.theme-barca::before {
+      background:
+        repeating-linear-gradient(90deg, #A50044 0 14px, #004D98 14px 28px) top / 100% 7px no-repeat,
+        radial-gradient(ellipse at 50% -10%, rgba(0, 77, 152, 0.75), #050a1f 68%);
+    }
+    body.theme-barca header {
+      position: relative; overflow: hidden; isolation: isolate;
+      background: linear-gradient(100deg, #A50044 0%, #004D98 100%);
+      border: 2px solid #EDBB00; border-radius: 18px; padding: 14px 12px; margin-bottom: 12px;
+      box-shadow: 0 6px 22px rgba(0, 10, 40, 0.5);
+    }
+    body.theme-barca header > * { position: relative; z-index: 2; }
+    body.theme-barca header h1 { color: #EDBB00; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85); }
+    body.theme-barca header p { color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85); }
+    /* the crest: big, centered backdrop on the home header (stripes behind, dark veil on top so the text stays readable) */
+    body.theme-barca #screen-home header {
+      min-height: 190px; display: flex; flex-direction: column; justify-content: center; align-items: center;
+      background: repeating-linear-gradient(90deg, #A50044 0 34px, #004D98 34px 68px);
+    }
+    body.theme-barca #screen-home header::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background: url("crest-fcb.svg") center / auto 104% no-repeat; opacity: 0.7;
+    }
+    body.theme-barca #screen-home header::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(5, 10, 31, 0.38), rgba(5, 10, 31, 0.62));
+    }
+    body.theme-barca #screen-home header h1 { font-size: 1.9rem; }
+    body.theme-barca .btn-primary { color: #0a1233; }
+    body.theme-barca .btn-outline { background: rgba(0, 77, 152, 0.4); border-color: rgba(237, 187, 0, 0.5); color: #EDBB00; }
+    body.theme-barca .workout-btn, body.theme-barca .card, body.theme-barca .stat-box, body.theme-barca .day-info, body.theme-barca .prev-info {
+      background: rgba(13, 24, 56, 0.9); border-color: rgba(237, 187, 0, 0.28);
+    }
+    body.theme-barca .workout-btn:active { background: rgba(0, 77, 152, 0.9); }
+    body.theme-barca .workout-btn.next { border-color: #EDBB00; }
+    body.theme-barca .workout-btn h2, body.theme-barca .suggest-main b { color: #EDBB00; }
+    body.theme-barca .section-title { color: #EDBB00; }
+    body.theme-barca .back-btn { color: #EDBB00; }
+    body.theme-barca input[type="number"], body.theme-barca .form-input, body.theme-barca .paste-modal-box textarea {
+      background: #0a1840; color: #fff; border-color: rgba(237, 187, 0, 0.35);
+    }
+    body.theme-barca .paste-modal { background: rgba(5, 10, 31, 0.62); }
+    body.theme-barca .paste-modal-box { background: #0d1838; border-color: rgba(237, 187, 0, 0.4); }
+    body.theme-barca .exercise-item.done .exercise-name { color: #3ddc84; }
+    body.theme-barca .check-done, body.theme-barca .cmp-up { color: #3ddc84; }
+    body.theme-barca .cmp-down { color: #ff6b6b; }
+    body.theme-barca .cal-day { background: rgba(19, 34, 76, 0.7); border-color: rgba(237, 187, 0, 0.18); }
+    body.theme-barca .cal-day.today { border-color: #EDBB00; }
+    body.theme-barca .cal-day.workout-A { background: rgba(237, 187, 0, 0.22); }
+    body.theme-barca .cal-day.workout-B { background: rgba(79, 143, 224, 0.3); }
+    body.theme-barca .cal-day.workout-C { background: rgba(224, 48, 111, 0.28); }
+    body.theme-barca .cal-header button, body.theme-barca .icon-btn { background: rgba(19, 34, 76, 0.9); color: #EDBB00; }
+    body.theme-barca .suggest-box { background: rgba(0, 77, 152, 0.5); border-color: rgba(237, 187, 0, 0.55); }
+    body.theme-barca .next-card { background: linear-gradient(100deg, rgba(165, 0, 68, 0.55), rgba(0, 77, 152, 0.6)); border-color: #EDBB00; box-shadow: 0 6px 22px rgba(237, 187, 0, 0.12); }
+    body.theme-barca .next-card .nx-title { color: #EDBB00; }
+    body.theme-barca .next-tag, body.theme-barca .today-tag, body.theme-barca .reorder-toggle.active { color: #0a1233; background: #EDBB00; }
+    body.theme-barca .cycle-card { background: rgba(0, 77, 152, 0.45); border-color: rgba(79, 143, 224, 0.55); }
+    body.theme-barca .cycle-card.deload { background: rgba(80, 50, 0, 0.45); border-color: #ff9f1c; }
+    body.theme-barca .backup-banner { background: rgba(0, 77, 152, 0.55); border-color: #EDBB00; }
+    body.theme-barca .stopwatch { background: linear-gradient(165deg, rgba(13, 24, 56, 0.97), rgba(0, 77, 152, 0.9)); border-color: rgba(237, 187, 0, 0.45); }
+    body.theme-barca .stopwatch .sw-time { color: #EDBB00; }
+
   </style>
 </head>
 <body>
@@ -1016,6 +1089,12 @@
           <input type="number" id="w-eh2" placeholder="ק״ג" inputmode="decimal" />
           <input type="number" id="r-eh2" placeholder="חזרות" inputmode="numeric" />
           <div class="set-hint" id="hint-eh2"></div>
+        </div>
+        <div class="set-row hidden" id="extra-heavy-row-3">
+          <div class="set-label heavy" id="lbl-eh3">סט כבד 3</div>
+          <input type="number" id="w-eh3" placeholder="ק״ג" inputmode="decimal" />
+          <input type="number" id="r-eh3" placeholder="חזרות" inputmode="numeric" />
+          <div class="set-hint" id="hint-eh3"></div>
         </div>
         <div class="set-row" id="drop-row-1">
           <div class="set-label drop" id="lbl-4">דרופ 1</div>
@@ -1418,6 +1497,12 @@
       </button>
       <label class="form-label" for="chooser-p3-name">השם של הפרופיל של סער (אפשר לשנות)</label>
       <input type="text" id="chooser-p3-name" class="form-input" maxlength="40" autocomplete="off" value="הפרופיל של סער" oninput="document.getElementById('choose-p3-name').textContent = this.value.trim() || 'הפרופיל של סער'" />
+      <button class="btn profile-choice barca" id="choose-p4" onclick="chooseProfile('p4')">
+        <span class="pc-name" id="choose-p4-name">הפרופיל של אוהד</span>
+        <span class="pc-sub">כוח לרץ מרתון / אולטרה · סבב 3 אימונים · עיצוב ברצלונה</span>
+      </button>
+      <label class="form-label" for="chooser-p4-name">השם של הפרופיל של אוהד (אפשר לשנות)</label>
+      <input type="text" id="chooser-p4-name" class="form-input" maxlength="40" autocomplete="off" value="הפרופיל של אוהד" oninput="document.getElementById('choose-p4-name').textContent = this.value.trim() || 'הפרופיל של אוהד'" />
     </div>
   </div>
 
@@ -1436,6 +1521,7 @@
         <option value="dark">כהה (שחור / אדום)</option>
         <option value="pastel">פסטל (שמיים, ורוד וכחול)</option>
         <option value="maccabi">מכבי (צהוב וכחול)</option>
+        <option value="barca">ברצלונה (בורדו, כחול וזהב)</option>
       </select>
       <label class="pf-check"><input type="checkbox" id="pf-rotation" /> <span>מצב סבב – בלי ימים קבועים: האימון הבא לפי הסדר, בלי מנוחה קבועה בשבת</span></label>
       <div class="backup-row" style="margin-top:14px;">
@@ -1468,9 +1554,10 @@
     const PROFILE_DEFAULTS = {
       main: { id: "main", prefix: "", name: "הפרופיל הראשי", title: "", theme: "dark", rotation: false, feminine: false, kind: "default" },
       p2: { id: "p2", prefix: "p2:", name: "הפרופיל של דיאנה", title: "", theme: "pastel", rotation: true, feminine: true, kind: "partner" },
-      p3: { id: "p3", prefix: "p3:", name: "הפרופיל של סער", title: "", theme: "maccabi", rotation: true, feminine: false, kind: "friend" }
+      p3: { id: "p3", prefix: "p3:", name: "הפרופיל של סער", title: "", theme: "maccabi", rotation: true, feminine: false, kind: "friend" },
+      p4: { id: "p4", prefix: "p4:", name: "הפרופיל של אוהד", title: "", theme: "barca", rotation: true, feminine: false, kind: "runner" }
     };
-    const THEME_IDS = { dark: 1, pastel: 1, maccabi: 1 };
+    const THEME_IDS = { dark: 1, pastel: 1, maccabi: 1, barca: 1 };
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     let profilesCache = null;
     const PROFILE_OLD_NAMES = {
@@ -1531,7 +1618,8 @@
     function activeProfile() { return readProfiles()[ACTIVE_PROFILE_ID]; }
     function isPartnerProfile() { return activeProfile().kind === "partner"; }
     function isFriendProfile() { return activeProfile().kind === "friend"; }
-    function isMainProfile() { return !isPartnerProfile() && !isFriendProfile(); }
+    function isRunnerProfile() { return activeProfile().kind === "runner"; }
+    function isMainProfile() { return !isPartnerProfile() && !isFriendProfile() && !isRunnerProfile(); }
     function isRotationProfile() { return !!activeProfile().rotation; }
     function isFem() { return !!activeProfile().feminine; }
     function T(m, f) { return isFem() ? f : m; }
@@ -1539,8 +1627,9 @@
       const t = activeProfile().theme;
       document.body.classList.toggle("theme-pastel", t === "pastel");
       document.body.classList.toggle("theme-maccabi", t === "maccabi");
+      document.body.classList.toggle("theme-barca", t === "barca");
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", t === "pastel" ? "#cdd3e1" : (t === "maccabi" ? "#00338D" : "#000000"));
+      if (meta) meta.setAttribute("content", t === "pastel" ? "#cdd3e1" : (t === "maccabi" ? "#00338D" : (t === "barca" ? "#004D98" : "#000000")));
     }
     applyProfileTheme();
 
@@ -1553,6 +1642,73 @@
     const FRIEND_UL_PROGRAM_ID = "friend-ul-v1";
     const FRIEND_FB_PROGRAM = {"version":1,"workouts":[{"id":"A","name":"אימון 1 – פול באדי כבד","desc":"סקוואט • לחיצת חזה במוט • חתירה עם תמיכת חזה • הרחקה לצדדים • כפיפת ברך בישיבה • הרמת עקבים בעמידה • פשיטת מרפק מעל הראש","exercises":[{"name":"סקוואט עם מוט על הגב","type":"topback","warmups":2,"backoffs":2,"repMin":5,"repMax":8,"increment":5,"equip":"barbell","rir":"0-1","notes":"ברכיים בקו כפות הרגליים, גב ניטרלי, יורדים לפחות למקביל. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"לחיצת חזה במוט","type":"topback","warmups":2,"backoffs":2,"repMin":6,"repMax":10,"increment":5,"equip":"barbell","rir":"0-1","notes":"שכמות למטה ואחורה, רגליים יציבות, המוט לקו הפטמות. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"חתירה עם תמיכת חזה","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":5,"equip":"machine","rir":"0-1","notes":"מכונה או טי-בר עם תמיכת חזה. גב ניטרלי, מושכים עם השכמות. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"הרחקה לצדדים","type":"normal","warmups":0,"drops":2,"repMin":12,"repMax":15,"increment":2,"equip":"db","rir":"0-1","notes":"משקולות או כבל. בלי תנופה, מרפק רך. דרופים כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"כפיפת ברך בישיבה","type":"normal","warmups":1,"drops":1,"repMin":10,"repMax":12,"increment":5,"equip":"machine","rir":"0-1","notes":"גוף נוטה מעט קדימה (מתיחה בירך האחורית). שליטה מלאה, בלי תנופה. דרופ כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"הרמת עקבים בעמידה","type":"normal","warmups":0,"drops":2,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"בעמידה, טווח מלא, עצירה קצרה למעלה. דרופים כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"פשיטת מרפק מעל הראש בכבל עם חבל","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":12,"increment":2.5,"equip":"cable","rir":"0-1","notes":"חבל מעל הראש, מרפקים יציבים, מתיחה מלאה למעלה. דרופ כ-20-25%. מנוחה 60-90 שנ׳."}]},{"id":"B","name":"אימון 2 – פול באדי משיכה","desc":"דדליפט רומני • מתח / פולי עליון • לחיצת חזה עליונה • לאנץ' בולגרי • הרמות רגליים במתח • הרחקה לצדדים בכבל • כפיפת מרפק בייסיאן","exercises":[{"name":"דדליפט רומני","type":"topback","warmups":2,"backoffs":1,"repMin":6,"repMax":10,"increment":5,"equip":"barbell","rir":"0-1","notes":"גב ניטרלי, מוט צמוד לרגליים, מתיחה בירך האחורית, ברכיים רכות. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"מתח / פולי עליון","type":"topback","warmups":1,"backoffs":2,"repMin":6,"repMax":10,"increment":5,"equip":"machine","rir":"0-1","notes":"מתח אם אפשר (רושמים משקל גוף + תוספת, או 0 למשקל גוף בלבד). אחרת פולי עליון. אחיזה רחבה או ניטרלית, חזה מורם, בלי תנופה. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"לחיצת חזה עליונה במשקולות","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":2,"equip":"db","rir":"0-1","notes":"ספסל 30-45°, כתפיים למטה, טווח מלא שנוח לכתף. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"לאנץ' בולגרי","type":"simple","warmups":0,"setCount":3,"repMin":8,"repMax":12,"increment":2,"rir":"1","notes":"לכל רגל. רגל אחורית על ספסל, גוף נוטה מעט קדימה, דוחפים מהעקב. מנוחה 60-90 שנ׳. בין רגליים; כ-2 דק׳ בין סטים.","equip":"db"},{"name":"הרמות רגליים במתח","type":"simple","warmups":0,"setCount":3,"repMin":10,"repMax":15,"increment":2.5,"equip":"bw","rir":"2","notes":"תלייה יציבה, בלי נדנוד. ברכיים לכיוון החזה או רגליים ישרות לפי נוחות. 3 × 10-15."},{"name":"הרחקה לצדדים בכבל","type":"normal","warmups":0,"drops":2,"repMin":12,"repMax":15,"increment":2.5,"equip":"cable","rir":"0-1","notes":"כבל מאחורי הגוף. בלי תנופה. דרופים כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"כפיפת מרפק בייסיאן בכבל","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":12,"increment":2.5,"equip":"cable","rir":"0-1","notes":"כבל מאחורי הגוף (Bayesian), מרפק יציב, מתיחה בקדמת הזרוע בתחילת התנועה. דרופ כ-20-25%. מנוחה 60-90 שנ׳."}]},{"id":"C","name":"אימון 3 – פול באדי נפח","desc":"לחיצת חזה במוט • סקוואט • פשיטת ברך • הרמת עקבים בישיבה • פולי עליון צר • פרפר • כפיפות בטן • מקבילים / פשיטת מרפק","exercises":[{"name":"לחיצת חזה במוט","type":"topback","warmups":2,"backoffs":1,"repMin":8,"repMax":12,"increment":5,"equip":"barbell","rir":"0-1","notes":"אותה טכניקה, טווח חזרות גבוה יותר. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"סקוואט עם מוט על הגב","type":"topback","warmups":2,"backoffs":1,"repMin":8,"repMax":12,"increment":5,"equip":"barbell","rir":"0-1","notes":"אותה טכניקה כמו ביום הכבד, טווח חזרות גבוה יותר. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"פשיטת ברך במכונה","type":"normal","warmups":0,"drops":1,"repMin":12,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"טווח מלא, שליטה בירידה. דרופ כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"הרמת עקבים בישיבה","type":"normal","warmups":0,"drops":1,"repMin":12,"repMax":20,"increment":5,"equip":"machine","rir":"0-1","notes":"בישיבה, טווח מלא, עצירה קצרה למעלה. דרופ כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"פולי עליון אחיזה צרה / ניטרלית","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":5,"equip":"machine","rir":"0-1","notes":"אחיזה צרה או ניטרלית, מושכים לחזה העליון, בלי להישען אחורה. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"פרפר","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"כבל או מכונה, מתיחה מבוקרת, בלי נעילה קשה בכתף. דרופ כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"כפיפות בטן בכבל / מכונה","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":15,"increment":2.5,"equip":"cable","rir":"0-1","notes":"כבל או מכונה. דרופ כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"מקבילים / פשיטת מרפק מעל הראש","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":5,"equip":"bw","rir":"0-1","notes":"מקבילים (אפשר עם תוספת משקל; רושמים את התוספת, או 0 למשקל גוף). אם אין מקבילים או לא נוח לכתף: פשיטת מרפק מעל הראש בכבל עם חבל. מנוחה 2-2.5 דק׳ בסטים כבדים."}]}],"accessories":[],"accessoryByDay":[null,null,null,null,null,null,null]};
     const FRIEND_UL_PROGRAM = {"version":1,"workouts":[{"id":"A","name":"אימון 1 – עליון","desc":"לחיצת חזה במוט • פולי עליון • לחיצת חזה עליונה • חתירה עם תמיכת חזה • הרחקה לצדדים • בייסיאן • פשיטת מרפק","exercises":[{"name":"לחיצת חזה במוט","type":"topback","warmups":2,"backoffs":2,"repMin":6,"repMax":10,"increment":5,"equip":"barbell","rir":"0-1","notes":"שכמות למטה ואחורה, רגליים יציבות, המוט לקו הפטמות. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"מתח / פולי עליון","type":"topback","warmups":1,"backoffs":2,"repMin":8,"repMax":12,"increment":5,"equip":"machine","rir":"0-1","notes":"מתח אם אפשר (רושמים משקל גוף + תוספת, או 0 למשקל גוף בלבד). אחרת פולי עליון. אחיזה רחבה או ניטרלית, חזה מורם, בלי תנופה. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"לחיצת חזה עליונה במשקולות","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":2,"equip":"db","rir":"0-1","notes":"ספסל 30-45°, כתפיים למטה, טווח מלא שנוח לכתף. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"חתירה עם תמיכת חזה","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":5,"equip":"machine","rir":"0-1","notes":"מכונה או טי-בר עם תמיכת חזה. גב ניטרלי, מושכים עם השכמות. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"הרחקה לצדדים","type":"normal","warmups":0,"drops":2,"repMin":12,"repMax":15,"increment":2,"equip":"db","rir":"0-1","notes":"משקולות או כבל. בלי תנופה, מרפק רך. דרופים כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"כפיפת מרפק בייסיאן בכבל","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":12,"increment":2.5,"equip":"cable","rir":"0-1","notes":"כבל מאחורי הגוף (Bayesian), מרפק יציב, מתיחה בקדמת הזרוע. דרופ כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"פשיטת מרפק מעל הראש בכבל עם חבל","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":12,"increment":2.5,"equip":"cable","rir":"0-1","notes":"חבל מעל הראש, מרפקים יציבים. דרופ כ-20-25%. מנוחה 60-90 שנ׳."}]},{"id":"B","name":"אימון 2 – תחתון","desc":"סקוואט • דדליפט רומני • לאנץ' בולגרי • כפיפת ברך • פשיטת ברך • הרמת עקבים • הרמות רגליים במתח","exercises":[{"name":"סקוואט עם מוט על הגב","type":"topback","warmups":2,"backoffs":2,"repMin":5,"repMax":8,"increment":5,"equip":"barbell","rir":"0-1","notes":"ברכיים בקו כפות הרגליים, גב ניטרלי, יורדים לפחות למקביל. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"דדליפט רומני","type":"topback","warmups":2,"backoffs":1,"repMin":6,"repMax":10,"increment":5,"equip":"barbell","rir":"0-1","notes":"גב ניטרלי, מוט צמוד לרגליים, מתיחה בירך האחורית, ברכיים רכות. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"לאנץ' בולגרי","type":"simple","warmups":0,"setCount":3,"repMin":8,"repMax":12,"increment":2,"rir":"1","notes":"לכל רגל. רגל אחורית על ספסל, גוף נוטה מעט קדימה, דוחפים מהעקב. מנוחה 60-90 שנ׳. בין רגליים; כ-2 דק׳ בין סטים.","equip":"db"},{"name":"כפיפת ברך בישיבה","type":"normal","warmups":1,"drops":1,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"גוף נוטה מעט קדימה, שליטה מלאה. דרופ כ-20-25%. טווח 10-15. מנוחה 60-90 שנ׳."},{"name":"פשיטת ברך במכונה","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"טווח מלא, שליטה בירידה. דרופ כ-20-25%. טווח 10-15. מנוחה 60-90 שנ׳."},{"name":"הרמת עקבים","type":"normal","warmups":0,"drops":2,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"בעמידה או בישיבה. טווח מלא, עצירה קצרה למעלה. דרופים כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"הרמות רגליים במתח","type":"simple","warmups":0,"setCount":3,"repMin":10,"repMax":15,"increment":2.5,"rir":"2","notes":"תלייה יציבה, בלי נדנוד. ברכיים לכיוון החזה או רגליים ישרות לפי נוחות. 3 × 10-15.","equip":"bw"}]}],"accessories":[],"accessoryByDay":[null,null,null,null,null,null,null]};
+
+    // ===== V35: Ohad (runner) – 3 strength days: A → B → C in rotation. Legs never to failure; upper body / abs close to failure. =====
+    const RUNNER_PROGRAM_ID = "runner-ohad-v1";
+    const RUNNER_LEG_NAMES = ["סקוואט עם מוט", "סקוואט בולגרי עם משקולות", "הרמת עקבים בעמידה ברגל אחת", "דדליפט עם מוט", "הרמת עקבים בישיבה", "מכרע לאחור עם משקולות", "היפ תראסט עם מוט", "הרמת עקבים בעמידה כבדה"];
+    const RUNNER_PROGRAM = (() => {
+      const LEG = "רגליים: בלי כשל ובלי דרופים, RIR 2-3, מנוחה 2-3 דק׳, עלייה מהירה (אקספלוסיבית) וירידה בשליטה. שבועות 1-2: סט אחד פחות (האפליקציה מורידה לבד). שבוע ריצה כבד / תחרות: 1-2 סטים בלבד (דרך ״ערוך תרגיל / סטים״ להיום).";
+      const UP = "פלג עליון: מנוחה 1.5-2 דק׳, הסט האחרון RIR 0-1.";
+      const STRETCH = "עצירה של 2 שנ׳ בנקודה התחתונה (מתיחה מלאה), בלי קפיצה. ";
+      const legR = "2-3 דק׳", upR = "1.5-2 דק׳";
+      const ex = o => Object.assign({ origName: o.name, rest: upR }, o);
+      const legEx = o => ex(Object.assign({ rir: "2-3", rest: legR }, o));
+      const abs = () => [
+        ex({ name: "כפיפת בטן בכבל בכריעה", type: "normal", equip: "cable", warmups: 1, heavySets: 1, drops: 2, repMin: 12, repMax: 20, increment: 2.5, rir: "0-1",
+          notes: "חבל מגלגלת גבוהה, כורעים במרחק של כ-0.5–1 מ׳ מהמכונה. הידיים קבועות לצדדי הראש, כמו רצועות תיק. האגן נשאר גבוה מעל הברכיים. מגלגלים את עמוד השדרה למטה ופנימה (צלעות לאגן). סחיטה 1 שנ׳, חזרה 2–3 שנ׳ עד מתיחה מלאה. בלי למשוך עם הידיים. חימום אחד, סט כבד של 12-20 חזרות, ואז 2 דרופים של כ-25–30% עד כשל. RIR 0-1. אין משקל פתיחה מוכן – בוחרים משקל ל-20 חזרות נקיות בסשן הראשון." }),
+        ex({ name: "הרמות רגליים בתלייה", type: "simple", equip: "bw", setCount: 2, repMin: 10, repMax: 15, increment: 2.5, rir: "0-1",
+          notes: "תלייה בלי נדנוד, מגלגלים את האגן למעלה (לא רק מרימים רגליים). ירידה בשליטה. הסט האחרון RIR 0-1. מנוחה 1.5-2 דק׳. כשמגיעים ל-15 חזרות נקיות – מוסיפים משקל (כדור / משקולת בין הרגליים)." })
+      ];
+      const A = [
+        legEx({ name: "סקוואט עם מוט", type: "normal", equip: "barbell", warmups: 2, warmReps: [8, 4], heavySets: 3, drops: 0, repMin: 4, repMax: 6, increment: 5,
+          notes: "ירידה בשליטה לפחות עד מקביל, ברכיים בקו כפות הרגליים, גב ניטרלי. חימום: 50% × 8 ואז 75% × 4. 3 סטים של 4-6, אותו משקל. " + LEG + " אין משקל פתיחה מוכן – בסשן הראשון בוחרים משקל שנותן RIR 2-3." }),
+        legEx({ name: "סקוואט בולגרי עם משקולות", type: "simple", equip: "db", setCount: 2, repMin: 6, repMax: 8, increment: 2,
+          notes: "2 סטים × 6-8 חזרות לכל רגל. מתחילים תמיד מהרגל החלשה ורושמים את הרגל החלשה. " + LEG }),
+        legEx({ name: "הרמת עקבים בעמידה ברגל אחת", type: "simple", equip: "db", setCount: 2, repMin: 8, repMax: 12, increment: 2,
+          notes: STRETCH + "2 סטים × 8-12 לכל רגל, רושמים את הרגל החלשה. " + LEG }),
+        ex({ name: "לחיצת חזה עם משקולות", type: "normal", equip: "db", warmups: 1, heavySets: 3, drops: 1, repMin: 6, repMax: 10, increment: 2, rir: "1-2",
+          notes: "חימום אחד, 3 סטים כבדים של 6-10. בסט האחרון: דרופ אחד (כ-25% פחות משקל) עד RIR 0-1. " + UP }),
+        ex({ name: "חתירה בכבל בישיבה", type: "normal", equip: "cable", warmups: 0, heavySets: 3, drops: 1, repMin: 8, repMax: 12, increment: 2.5, rir: "1-2",
+          notes: "חזה גבוה, משיכה למותניים, כתפיים לא עולות לאוזניים. 3 סטים של 8-12, בסט האחרון דרופ אחד (כ-25%) עד RIR 0-1. " + UP }),
+        ex({ name: "הרחקה לצדדים עם משקולות", type: "normal", equip: "db", warmups: 0, heavySets: 2, drops: 1, repMin: 12, repMax: 15, increment: 2, rir: "1-2",
+          notes: "2 סטים של 12-15, בסט האחרון דרופ אחד (כ-25%) עד RIR 0-1. " + UP })
+      ].concat(abs());
+      const B = [
+        legEx({ name: "דדליפט עם מוט", type: "normal", equip: "barbell", warmups: 2, warmReps: [5, 3], heavySets: 3, drops: 0, repMin: 3, repMax: 5, increment: 5,
+          notes: "גב ניטרלי, המוט צמוד לגוף, דוחפים את הרצפה. חימום: 50% × 5 ואז 75% × 3. 3 סטים של 3-5, אותו משקל, בלי כשל. " + LEG + " אין משקל פתיחה מוכן – בסשן הראשון בוחרים משקל שנותן RIR 2-3." }),
+        legEx({ name: "הרמת עקבים בישיבה", type: "simple", equip: "machine", setCount: 2, repMin: 10, repMax: 15, increment: 5,
+          notes: STRETCH + "2 סטים × 10-15. " + LEG }),
+        ex({ name: "מתח או פולי עליון", type: "normal", equip: "machine", warmups: 1, heavySets: 3, drops: 1, repMin: 6, repMax: 10, increment: 5, rir: "1-2",
+          notes: "מתח (עם תוספת משקל או עזרה) או פולי עליון. אם עוברים בין השניים – הרישום נפרד, לכן כדאי להישאר עם אחד. חימום אחד, 3 סטים של 6-10, בסט האחרון דרופ אחד (כ-25%) עד RIR 0-1. " + UP }),
+        ex({ name: "לחיצת חזה בשיפוע עם משקולות", type: "normal", equip: "db", warmups: 0, heavySets: 3, drops: 1, repMin: 8, repMax: 12, increment: 2, rir: "1-2",
+          notes: "3 סטים של 8-12, בסט האחרון דרופ אחד (כ-25%) עד RIR 0-1. " + UP }),
+        ex({ name: "כפיפת מרפקים עם משקולות", type: "normal", equip: "db", warmups: 0, heavySets: 2, drops: 1, repMin: 10, repMax: 12, increment: 2, rir: "1-2",
+          notes: "2 סטים של 10-12, בסט האחרון דרופ אחד (כ-25%) עד RIR 0-1. " + UP }),
+        ex({ name: "פשיטת מרפקים בכבל עליון", type: "normal", equip: "cable", warmups: 0, heavySets: 2, drops: 1, repMin: 10, repMax: 12, increment: 2.5, rir: "1-2",
+          notes: "מרפקים צמודים לגוף. 2 סטים של 10-12, בסט האחרון דרופ אחד (כ-25%) עד RIR 0-1. " + UP })
+      ].concat(abs());
+      const C = [
+        legEx({ name: "מכרע לאחור עם משקולות", type: "normal", equip: "db", warmups: 1, heavySets: 2, drops: 0, repMin: 6, repMax: 8, increment: 2,
+          notes: "2 סטים × 6-8 חזרות לכל רגל (הסט כולל את שתי הרגליים – רושמים את הרגל החלשה). חימום אחד קל. " + LEG }),
+        legEx({ name: "היפ תראסט עם מוט", type: "simple", equip: "barbell", setCount: 2, repMin: 8, repMax: 10, increment: 5,
+          notes: "גב עליון על ספסל, סנטר מקופל, עצירה וסחיטה של הישבן למעלה. 2 סטים × 8-10. " + LEG }),
+        legEx({ name: "הרמת עקבים בעמידה כבדה", type: "simple", equip: "machine", setCount: 2, repMin: 6, repMax: 10, increment: 5,
+          notes: "בסמית׳ או במשקולות. " + STRETCH + "2 סטים × 6-10. " + LEG }),
+        ex({ name: "חתירה ביד אחת עם משקולת", type: "normal", equip: "db", warmups: 0, heavySets: 3, drops: 1, repMin: 8, repMax: 12, increment: 2, rir: "1-2",
+          notes: "3 סטים של 8-12 לכל יד. בסט האחרון: דרופ מיד על אותה יד (כ-25%) עד RIR 0-1, ורק אחר כך עוברים ליד השנייה. " + UP }),
+        ex({ name: "לחיצת כתפיים עם משקולות", type: "normal", equip: "db", warmups: 1, heavySets: 3, drops: 1, repMin: 8, repMax: 10, increment: 2, rir: "1-2",
+          notes: "חימום אחד, 3 סטים של 8-10, בסט האחרון דרופ אחד (כ-25%) עד RIR 0-1. " + UP }),
+        ex({ name: "פייס פול בכבל", type: "simple", equip: "cable", setCount: 2, repMin: 12, repMax: 15, increment: 2.5, rir: "1-2",
+          notes: "חבל בגובה הפנים, מושכים לכיוון המצח ומפצלים את הידיים. 2 סטים של 12-15, הסט האחרון RIR 0-1. מנוחה 1.5-2 דק׳." }),
+        ex({ name: "פטישים", type: "simple", equip: "db", setCount: 2, repMin: 10, repMax: 12, increment: 2, rir: "1-2",
+          notes: "2 סטים של 10-12, הסט האחרון RIR 0-1. מנוחה 1.5-2 דק׳." })
+      ].concat(abs());
+      return { version: 1, workouts: [
+        { id: "A", name: "אימון 1 – סקוואט + חזה + גב", desc: "סקוואט • בולגרי • עקבים ברגל אחת • חזה • חתירה • הרחקות • בטן", exercises: A },
+        { id: "B", name: "אימון 2 – דדליפט + משיכה + ידיים", desc: "דדליפט • עקבים בישיבה • פולי עליון • חזה בשיפוע • יד קדמית ואחורית • בטן", exercises: B },
+        { id: "C", name: "אימון 3 – חד-רגלי + כתפיים", desc: "מכרע • היפ תראסט • עקבים כבד • חתירה ביד אחת • כתפיים • פייס פול • פטישים • בטן", exercises: C }
+      ], accessories: [], accessoryByDay: [null, null, null, null, null, null] };
+    })();
 
     // V13: measured exercise types – the main value is stored in `reps` (seconds / meters / minutes).
     // cardio sets: { weight: null, reps: minutes, level }, entry.hr = optional average heart rate.
@@ -1643,6 +1799,8 @@
       }
       if (typeof e.notes === "string" && e.notes.trim()) out.notes = e.notes.trim().slice(0, 600);
       if (typeof e.topTip === "string" && e.topTip.trim()) out.topTip = e.topTip.trim().slice(0, 300); // v13: tip at the top of a timed range
+      if (Array.isArray(e.warmReps) && e.warmReps.length === 2 && e.warmReps.every(x => parseInt(x, 10) >= 1 && parseInt(x, 10) <= 30)) out.warmReps = e.warmReps.map(x => parseInt(x, 10)); // v35: warm-up reps (50% / 75%)
+      if (typeof e.rest === "string" && e.rest.trim()) out.rest = e.rest.trim().slice(0, 16); // v35: rest text shown in hints
       if (EQUIP[e.equip]) out.equip = e.equip;     // label + default step; the step itself is `increment`
       if (out.equip === "machine_lb" || e.unit === "lb") out.unit = "lb";
       const stack = normalizeStack(e.stack);
@@ -1800,6 +1958,7 @@
     function defaultProgramForProfile() {
       if (isPartnerProfile()) return normalizeProgram(JSON.parse(JSON.stringify(PARTNER_PROGRAM)));
       if (isFriendProfile()) return normalizeProgram(JSON.parse(JSON.stringify(friendBuiltinProgram())));
+      if (isRunnerProfile()) return normalizeProgram(JSON.parse(JSON.stringify(RUNNER_PROGRAM)));
       return buildDefaultProgram();
     }
 
@@ -1846,6 +2005,10 @@
       }
       if (document.body && document.body.classList.contains("theme-maccabi")) {
         const M = { A: "#FCD116", B: "#5B8DEF", C: "#ff9f1c" };
+        if (M[id]) return M[id];
+      }
+      if (document.body && document.body.classList.contains("theme-barca")) {
+        const M = { A: "#EDBB00", B: "#4f8fe0", C: "#e0306f" };
         if (M[id]) return M[id];
       }
       if (id === "A") return "#e11d48";
@@ -2326,7 +2489,7 @@
       cc.classList.toggle("hidden", !cyc);
       cc.classList.toggle("deload", !!(cyc && cyc.deload));
       cc.innerHTML = cyc ? `<div class="cy-title">${esc(cycleTitleText(cyc))}</div><div class="cy-sub">${esc(cycleSummaryText(cyc))}</div>` : "";
-      document.getElementById("research-load-btn").classList.toggle("hidden", getData().programSource === RESEARCH_PROGRAM_ID || isPartnerProfile() || isFriendProfile());
+      document.getElementById("research-load-btn").classList.toggle("hidden", getData().programSource === RESEARCH_PROGRAM_ID || isPartnerProfile() || isFriendProfile() || isRunnerProfile());
       renderHomeProfile(prog, rot);
       renderBackupBanner();
     }
@@ -2621,7 +2784,7 @@
       currentPlan = planFor(exerciseName, def);
       const ph = unitLabel(def);
       for (let i = 1; i <= 6; i++) { const w = document.getElementById("w" + i); if (w) w.placeholder = ph; }
-      ["w-eh2", "w-lp"].forEach(id => { const w = document.getElementById(id); if (w) w.placeholder = ph; });
+      ["w-eh2", "w-eh3", "w-lp"].forEach(id => { const w = document.getElementById(id); if (w) w.placeholder = ph; });
       document.getElementById("rir-actual").value = "";
       document.getElementById("rir-actual-label").textContent =
         `RIR בפועל ב${def.type === "topback" ? "טופ" : (def.type === "normal" ? "סט הכבד" : "סט הטוב")} (לא חובה)`;
@@ -2671,6 +2834,7 @@
         } else if (sameKind && (lastHs > 1 || lastLp)) {
           let idx = 3;
           if (lastHs > 1 && s[idx]) { fillSlot("w-eh2", "r-eh2", s[idx]); idx++; }
+          if (lastHs > 2 && s[idx]) { fillSlot("w-eh3", "r-eh3", s[idx]); idx++; }
           const dropStart = idx;
           const dropEnd = lastLp ? s.length - 1 : s.length;
           for (let d = 0; d < 3 && dropStart + d < dropEnd; d++) {
@@ -2813,6 +2977,7 @@
         }
         if (currentDef && logMode === "normal" && heavyCount(currentDef) > 1) {
           sets.splice(3, 0, readSlot("w-eh2", "r-eh2"));
+          if (heavyCount(currentDef) > 2) sets.splice(4, 0, readSlot("w-eh3", "r-eh3"));
         }
         if (currentDef && logMode === "normal" && showCalfPartialsSet(currentDef)) {
           sets.push(readSlot("w-lp", "r-lp"));
@@ -4201,6 +4366,13 @@
           <button class="btn btn-outline" style="margin-top:8px;" onclick="openCycleModal()">📅 מחזור: ${cyc0 ? esc(cycleTitleText(cyc0)) : "לא פעיל"}</button>
           <p class="pe-note" style="margin-top:8px;margin-bottom:0;">ההיסטוריה נשמרת בכל מקרה.</p>
         </div>`;
+      else if (isRunnerProfile()) html += `<div class="section-title" style="margin-top:20px;">התוכנית ומחזור</div>
+        <div class="card">
+          <button class="btn btn-primary" onclick="loadRunnerProgram()">↺ טען מחדש את התוכנית של אוהד</button>
+          ${d0.programPrev ? `<button class="btn btn-outline" style="margin-top:8px;" id="restore-prev-btn" onclick="restorePreviousProgram()">↩ שחזור התוכנית הקודמת</button>` : ""}
+          <button class="btn btn-outline" style="margin-top:8px;" onclick="openCycleModal()">📅 מחזור: ${cyc0 ? esc(cycleTitleText(cyc0)) : "לא פעיל"}</button>
+          <p class="pe-note" style="margin-top:8px;margin-bottom:0;">ההיסטוריה נשמרת בכל מקרה.</p>
+        </div>`;
       else if (isFriendProfile()) html += `<div class="section-title" style="margin-top:20px;">התוכנית ומחזור</div>
         <div class="card">
           <button class="btn btn-primary" onclick="switchFriendProgram('${friendProgramMode() === "ul" ? "fb" : "ul"}')">${friendProgramMode() === "ul" ? "⇄ עבור לפול באדי 3 ימים" : "⇄ עבור לעליון / תחתון"}</button>
@@ -4331,6 +4503,7 @@
       }));
       if (partner) { data.program = defaults; data.programSource = PARTNER_PROGRAM_ID; } // her default = her program
       else if (isFriendProfile()) { data.program = defaults; data.programSource = friendProgramMode() === "ul" ? FRIEND_UL_PROGRAM_ID : FRIEND_FB_PROGRAM_ID; }
+      else if (isRunnerProfile()) { data.program = defaults; data.programSource = RUNNER_PROGRAM_ID; }
       else {
         delete data.program;
         delete data.programSource;
@@ -4561,6 +4734,24 @@
     }
 
     // program def -> today's overrides -> deload-week adjustments (for fields not explicitly set today)
+    // v35 (runner): in cycle weeks 1-2 every leg exercise gets one set less (not in the deload week, not when the set count is edited for today).
+    function runnerEarlyLegDef(def, o) {
+      if (!def || !isRunnerProfile()) return def;
+      const c = getCycleInfo();
+      if (!c || c.deload || !c.early) return def;
+      if (!RUNNER_LEG_NAMES.includes(def.origName || def.name) && !RUNNER_LEG_NAMES.includes(def.name)) return def;
+      const d = Object.assign({}, def);
+      if (d.type === "normal") {
+        if (o && o.heavySets != null) return def;
+        const hs = heavyCount(d);
+        if (hs > 1) { d.heavySets = hs - 1; }
+      } else if (d.type === "simple" || d.type === "max") {
+        if (o && o.setCount != null) return def;
+        const n = setCountOf(d);
+        if (n > 1) { d.setCount = n - 1; }
+      }
+      return d;
+    }
     function getEffectiveDef(name, opts) {
       const base = findExerciseDef(name);
       const o = getSessionOverride(name);
@@ -4575,6 +4766,7 @@
       }
       def = abStraightDef(def, o);
       if (isLightSessionFor(name)) def = lightDef(def, o);
+      if (!(opts && opts.noDeload)) def = runnerEarlyLegDef(def, o);
       if (!(opts && opts.noDeload) && isDeloadWeek()) def = deloadDef(def, o);
       return def;
     }
@@ -4803,6 +4995,8 @@
       vals.rir = document.getElementById("rir-actual").value;
       const eh2w = document.getElementById("w-eh2"), eh2r = document.getElementById("r-eh2");
       if (eh2w) vals.eh2 = { w: eh2w.value, r: eh2r ? eh2r.value : "" };
+      const eh3w = document.getElementById("w-eh3"), eh3r = document.getElementById("r-eh3");
+      if (eh3w) vals.eh3 = { w: eh3w.value, r: eh3r ? eh3r.value : "" };
       const lpw = document.getElementById("w-lp"), lpr = document.getElementById("r-lp");
       if (lpw) vals.lp = { w: lpw.value, r: lpr ? lpr.value : "" };
       return vals;
@@ -4831,6 +5025,10 @@
         if (vals.eh2) {
           const w = document.getElementById("w-eh2"), r = document.getElementById("r-eh2");
           if (w) w.value = vals.eh2.w; if (r) r.value = vals.eh2.r;
+        }
+        if (vals.eh3) {
+          const w = document.getElementById("w-eh3"), r = document.getElementById("r-eh3");
+          if (w) w.value = vals.eh3.w; if (r) r.value = vals.eh3.r;
         }
         if (vals.lp) {
           const w = document.getElementById("w-lp"), r = document.getElementById("r-lp");
@@ -5037,7 +5235,9 @@
       if (cyc && cyc.deload) return "3-4";
       if (def && def.rir && role !== "backoff" && role !== "drop") return def.rir;
       const early = !!(cyc && cyc.early);
-      const t = (isPartnerProfile() // her program: top 2 → 1-2, isolation 1 → 0-1
+      const t = (isRunnerProfile() // v35 runner: legs 2-3 (set per exercise), upper body 1-2 and the last / drop set 0-1
+        ? { top: ["2-3", "2-3"], backoff: ["2-3", "2-3"], heavy: ["1-2", "1-2"], drop: ["0-1", "0-1"], simple: ["1-2", "1-2"], max: ["1-2", "0-1"] }
+        : isPartnerProfile() // her program: top 2 → 1-2, isolation 1 → 0-1
         ? { top: ["2", "1-2"], backoff: ["2-3", "2"], heavy: ["1", "0-1"], drop: ["1", "0-1"], simple: ["2", "1-2"], max: ["2", "1"] }
         : { top: ["2", "0-1"], backoff: ["2-3", "1-2"], heavy: ["1", "0"], drop: ["1", "0"], simple: ["2", "1-2"], max: ["1", "0"] })[role];
       return t ? t[early ? 0 : 1] : null;
@@ -5048,6 +5248,9 @@
     function cycleSummaryText(c) {
       if (!c) return "";
       if (c.deload) return "שבוע הורדה: חצי מהסטים, בלי דרופים, ‎-10% משקל, RIR 3-4" + (isPartnerProfile() ? " · קרדיו ומוביליטי כרגיל" : "");
+      if (isRunnerProfile()) return c.early
+        ? "שבועות 1-2: סט אחד פחות בכל תרגיל רגליים · רגליים RIR 2-3 (בלי כשל) · עליון 1-2, סט אחרון 0-1"
+        : "רגליים: RIR 2-3, בלי כשל ובלי דרופים · עליון ובטן: סט אחרון RIR 0-1" + " · שבוע ריצה כבד / תחרות: 1-2 סטים לרגליים";
       if (isPartnerProfile()) return c.early ? "יעד RIR: טופ 2 · בידוד 1 · ליבה בקלות (שבועות 1-2)" : "יעד RIR: טופ 1-2 (היפ ת'ראסט / לחיצת רגליים לא פחות מ-1) · בידוד 0-1";
       return c.early
         ? "יעד RIR: טופ 2 · בק-אוף 2-3 · בידוד 1 (שבועות לימוד)"
@@ -5068,9 +5271,11 @@
       if (ref != null && v >= ref) v = Math.round((ref - inc) * 100) / 100;
       return v > 0 ? v : null;
     }
-    function warmupScheme(n) {
+    function warmupScheme(n, def) {
+      if (n >= 2 && def && Array.isArray(def.warmReps) && def.warmReps.length === 2) return [[0.5, def.warmReps[0]], [0.75, def.warmReps[1]]];
       return n >= 2 ? [[0.5, 10], [0.75, 5]] : (n === 1 ? [[0.6, 8]] : []);
     }
+    function restOf(def, role) { return def && def.rest ? def.rest : REST[role]; }
     function warmCount(def) {
       if (def.warmups != null) return def.warmups;
       return def.type === "normal" || def.type === "topback" ? 2 : 0;
@@ -5239,7 +5444,7 @@
     const CALF_PARTIALS_HOWTO = "סט אחרון – חצאי חזרות במתיחה (כל הסט, לא רק אחרי כשל): יורד עד מתיחה מלאה (העקב הכי נמוך), ועולה רק עד חצי הדרך (בערך כף רגל ישרה) – לא עד קצות האצבעות. הורדה 2-3 שנ׳, בלי קפיצות, עצירה 2 שנ׳ במתיחה, עד RIR 0-1. אותו משקל כמו הסט הכבד. הסט הזה לא נכנס לחישוב e1RM / התקדמות המשקל.";
     function heavyCount(def) {
       const n = def && def.heavySets != null ? Number(def.heavySets) : 1;
-      return Math.max(1, Math.min(5, n || 1));
+      return Math.max(1, Math.min(3, n || 1)); // v35: the log screen has rows for up to 3 heavy sets
     }
     function isStraightKneeCalf(def) {
       if (!def || !isMainProfile()) return false;
@@ -5255,6 +5460,8 @@
       const extra = heavyCount(def) - 1;
       const eh2 = document.getElementById("extra-heavy-row-2");
       if (eh2) eh2.classList.toggle("hidden", extra < 1);
+      const eh3 = document.getElementById("extra-heavy-row-3");
+      if (eh3) eh3.classList.toggle("hidden", extra < 2);
       const pr = document.getElementById("partials-row");
       if (pr) pr.classList.toggle("hidden", !showCalfPartialsSet(def));
     }
@@ -5269,7 +5476,7 @@
       if (rEl) rEl.value = st && st.reps != null ? st.reps : "";
     }
     function clearCalfExtraSlots() {
-      ["w-eh2", "r-eh2", "w-lp", "r-lp"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+      ["w-eh2", "r-eh2", "w-eh3", "r-eh3", "w-lp", "r-lp"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
     }
 
     // v20: overhead triceps – dumbbell replaced by rope cable (medial right-elbow pain). Main profile only.
@@ -5388,17 +5595,21 @@
       if (def.type === "normal" || def.type === "topback") {
         const tb = def.type === "topback";
         const top = valOf("w3") != null ? valOf("w3") : plan.top;
-        warmupScheme(warmCount(def)).forEach(([p, r], i) => {
+        warmupScheme(warmCount(def), def).forEach(([p, r], i) => {
           const w = top ? roundWeight(top * p, def, "nearest") : null;
           if (w) currentRecs["w" + (i + 1)] = w;
           put("hint-" + (i + 1), `חימום: ${w ? "כ-" + kg(w) : `כ-${Math.round(p * 100)}%`} × ${r} · לא לכשל · מנוחה ${REST.warm}`);
         });
         if (plan.top) currentRecs.w3 = plan.top;
         const tgt = plan.top ? `${kg(plan.top)} × ${plan.reps != null ? plan.reps : repRange(def)}` : `${repRange(def)} חזרות`;
-        put("hint-3", `🎯 ${tgt}${plan.s && plan.s.kind === "estimate" ? " (הערכה)" : ""} · ${rirTxt(rirFor(tb ? "top" : "heavy", def, cyc))} · מנוחה לפני: ${tb ? REST.top : REST.heavy}${plan.s && plan.s.kind === "estimate" ? `<br/>📐 הערכה לפי ${(ROW_REFS.find(r => r.name === plan.s.source) || {}).label === "טי-בר" ? "הטי-בר" : "ה" + ((ROW_REFS.find(r => r.name === plan.s.source) || {}).label || "היסטוריה")} – תתאים בסט הראשון (יעד RIR 2-3)` : ""}`);
+        put("hint-3", `🎯 ${tgt}${plan.s && plan.s.kind === "estimate" ? " (הערכה)" : ""} · ${rirTxt(rirFor(tb ? "top" : "heavy", def, cyc))} · מנוחה לפני: ${tb ? REST.top : restOf(def, "heavy")}${plan.s && plan.s.kind === "estimate" ? `<br/>📐 הערכה לפי ${(ROW_REFS.find(r => r.name === plan.s.source) || {}).label === "טי-בר" ? "הטי-בר" : "ה" + ((ROW_REFS.find(r => r.name === plan.s.source) || {}).label || "היסטוריה")} – תתאים בסט הראשון (יעד RIR 2-3)` : ""}`);
         if (!tb && heavyCount(def) > 1) {
           if (plan.top) currentRecs["w-eh2"] = plan.top;
-          put("hint-eh2", `🎯 ${tgt} · טווח מלא · ${rirTxt(rirFor("heavy", def, cyc))} · מנוחה לפני: ${REST.heavy}`);
+          put("hint-eh2", `🎯 ${tgt} · טווח מלא · ${rirTxt(rirFor("heavy", def, cyc))} · מנוחה לפני: ${restOf(def, "heavy")}`);
+        }
+        if (!tb && heavyCount(def) > 2) {
+          if (plan.top) currentRecs["w-eh3"] = plan.top;
+          put("hint-eh3", `🎯 ${tgt} · טווח מלא · ${rirTxt(rirFor("heavy", def, cyc))} · מנוחה לפני: ${restOf(def, "heavy")}`);
         }
         if (!tb && showCalfPartialsSet(def)) {
           if (plan.top) currentRecs["w-lp"] = plan.top;
@@ -5447,7 +5658,7 @@
             if (i === 1) extra += `<br/>⏱ <b>טמפו ${AB_TEMPO}</b>: ${AB_TEMPO_WORDS}`;
             if (i === dynamicSetCount) extra += "<br/>🔥 סט אחרון: עד כשל מלא + 5-8 חצאי חזרות בחצי העליון (המתוח)";
           }
-          put("dhint-" + i, `${what} · ${rirTxt(rirFor(def.type === "max" ? "max" : "simple", def, cyc))} · מנוחה ${REST.set}${extra}`);
+          put("dhint-" + i, `${what} · ${rirTxt(rirFor(def.type === "max" ? "max" : "simple", def, cyc))} · מנוחה ${restOf(def, "set")}${extra}`);
         }
       }
     }
@@ -5478,7 +5689,7 @@
         const parts = AB_WARM.slice(0, wn).map(([p, r]) => { const w = abWarmWeight(top, p, def); return `${w ? "כ-" + kg(w) : "כ-" + p * 100 + "%"} × ${r}`; });
         steps.push(`${wn} סטי חימום (כ-50% ואז כ-75% ממשקל העבודה): ${parts.join(" ← ")}. לאט ובשליטה, רחוק מכשל – רק לחמם ולהרגיש את התנועה. מנוחה ${REST.warm}. (רישום החימום לא חובה)`);
       } else {
-        const parts = warmupScheme(wn).map(([p, r]) => `${top ? "כ-" + kg(roundWeight(top * p, def, "nearest")) : "כ-" + Math.round(p * 100) + "%"} × ${r}`);
+        const parts = warmupScheme(wn, def).map(([p, r]) => `${top ? "כ-" + kg(roundWeight(top * p, def, "nearest")) : "כ-" + Math.round(p * 100) + "%"} × ${r}`);
         steps.push(`${wn === 1 ? "סט חימום קל אחד" : wn + " סטי חימום קלים"} (${wn === 1 ? "כ-60%" : "כ-50% ואז כ-75%"} ממשקל העבודה): ${parts.join(" ← ")}. לא לכשל, מנוחה ${REST.warm}.${logged ? " (רישום החימום לא חובה)" : ""}`);
       }
       const tgt = top ? `${kg(top)} × ${plan.reps != null ? plan.reps : repRange(def)}` : `${repRange(def)} חזרות`;
@@ -5493,7 +5704,7 @@
         if (isWideCableRow(def)) wideRowSteps(def, !!(getData().logs[def.name] || []).length, plan && plan.s).forEach(x => steps.push(x));
       } else if (def.type === "normal") {
         const hs = heavyCount(def);
-        steps.push(`${hs > 1 ? hs + " סטים כבדים בטווח מלא" : "סט כבד"}: ${tgt} (טווח ${repRange(def)}), ${rirTxt(rirFor("heavy", def, cyc))}. מנוחה לפניו ${REST.heavy}.`);
+        steps.push(`${hs > 1 ? hs + " סטים כבדים בטווח מלא" : "סט כבד"}: ${tgt} (טווח ${repRange(def)}), ${rirTxt(rirFor("heavy", def, cyc))}. מנוחה לפניו ${restOf(def, "heavy")}.`);
         const d = dropCount(def);
         if (d) steps.push(`מיד אחריו ${d === 1 ? "דרופ אחד" : d + " דרופים"}: בכל דרופ מורידים 20-30% מהמשקל וממשיכים עד כשל, מנוחה ${REST.drop} בלבד.`);
         if (showCalfPartialsSet(def)) steps.push(CALF_PARTIALS_HOWTO);
@@ -5509,7 +5720,7 @@
         steps.push("טכניקה: הישבן דבוק למושב והאגן נעול במקום. דוחף את הכריות למטה עם החזה – לא עם הידיים. מגלגל את עמוד השדרה למטה חוליה אחר חוליה ומקרב את הצלעות לאגן. לא מושך עם מכופפי הירך. נושף את כל האוויר בכיווץ, ועולה בשליטה עד מתיחה מלאה.");
         steps.push("למה ככה: מה שבונה שריר זה קרבה לכשל, טווח תנועה מלא (במיוחד במתיחה) ועומס שעולה עם הזמן – לא טמפו קיצוני. טמפו איטי מדי רק מכריח משקל נמוך ופחות חזרות איכותיות.");
       } else {
-        steps.push(`${setCountOf(def)} סטים: ${tgt} (טווח ${repRange(def)}), ${rirTxt(rirFor("simple", def, cyc))}. מנוחה ${REST.set} בין הסטים.`);
+        steps.push(`${setCountOf(def)} סטים: ${tgt} (טווח ${repRange(def)}), ${rirTxt(rirFor("simple", def, cyc))}. מנוחה ${restOf(def, "set")} בין הסטים.`);
       }
       if (def.deload) steps.push("🧘 שבוע הורדה: כ-10% פחות משקל, חצי מהסטים, בלי דרופים, RIR 3-4. לא מתקדמים השבוע.");
       else {
@@ -5642,6 +5853,7 @@
       const box = document.getElementById("guide-content");
       if (!box) return;
       if (isPartnerProfile() || getData().programSource === PARTNER_PROGRAM_ID) { renderPartnerGuide(box); return; } // v13: her guide
+      if (isRunnerProfile() || getData().programSource === RUNNER_PROGRAM_ID) { renderRunnerGuide(box); return; }
       if (isFriendProfile() || getData().programSource === FRIEND_FB_PROGRAM_ID || getData().programSource === FRIEND_UL_PROGRAM_ID) { renderFriendGuide(box); return; }
       const data = getData();
       const loaded = data.programSource === RESEARCH_PROGRAM_ID;
@@ -6575,6 +6787,9 @@
       if (p.kind === "partner") {
         h1.textContent = p.title || "🌸 האימונים של דיאנה";
         sub.textContent = "ישבן · ליבה · גמישות · כושר";
+      } else if (p.kind === "runner") {
+        h1.textContent = p.title || "האימונים של אוהד";
+        sub.textContent = "כוח לרץ מרתון / אולטרה · סבב 3 אימונים";
       } else if (p.kind === "friend") {
         h1.textContent = p.title || "🏀 האימונים של סער";
         sub.textContent = friendProgramMode() === "ul" ? "עליון / תחתון · 2 או 4 אימונים בשבוע" : "פול באדי · 3 אימונים בשבוע";
@@ -6604,12 +6819,15 @@
       document.getElementById("chooser-p2-name").value = pr.p2.name;
       document.getElementById("choose-p3-name").textContent = pr.p3.name;
       document.getElementById("chooser-p3-name").value = pr.p3.name;
+      document.getElementById("choose-p4-name").textContent = pr.p4.name;
+      document.getElementById("chooser-p4-name").value = pr.p4.name;
       document.getElementById("profile-chooser").classList.remove("hidden");
     }
     function closeProfileChooser() { document.getElementById("profile-chooser").classList.add("hidden"); }
     function chooseProfile(id) {
       if (id === "p2") createPartnerProfile((document.getElementById("chooser-p2-name").value || "").trim());
       if (id === "p3") createFriendProfile((document.getElementById("chooser-p3-name").value || "").trim());
+      if (id === "p4") createRunnerProfile((document.getElementById("chooser-p4-name").value || "").trim());
       switchProfile(id);
     }
     // A new partner profile starts with her program and a fresh 6+1 week cycle (nothing to confirm: it is empty).
@@ -6636,6 +6854,32 @@
           programSource: FRIEND_FB_PROGRAM_ID, cycle: { start: toDateKey(cycleStartSunday()), num: 1 } };
         try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) { showToast("אין מקום באחסון"); }
       }
+    }
+    // Ohad's profile: his program and a fresh 6+1 week cycle (nothing to confirm: it is empty).
+    function createRunnerProfile(name) {
+      const profiles = readProfiles();
+      if (name) profiles.p4.name = name.slice(0, 40);
+      profiles.p4.created = true;
+      writeProfiles(profiles);
+      const key = PROFILE_DEFAULTS.p4.prefix + "workoutData_v1";
+      if (lsGet(key) == null) {
+        const data = { logs: {}, sessions: [], program: normalizeProgram(JSON.parse(JSON.stringify(RUNNER_PROGRAM))),
+          programSource: RUNNER_PROGRAM_ID, cycle: { start: toDateKey(cycleStartSunday()), num: 1 } };
+        try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) { showToast("אין מקום באחסון"); }
+      }
+    }
+    function loadRunnerProgram() {
+      if (!isRunnerProfile()) return false;
+      if (!confirm("לטעון מחדש את התוכנית? שינויים שעשית בה יוחלפו.\nההיסטוריה נשמרת, והתוכנית הנוכחית נשמרת לשחזור.")) return false;
+      const data = getData();
+      data.programPrev = { savedAt: new Date().toISOString(), program: data.program ? getProgram(data) : null, cycle: data.cycle || null, source: data.programSource || null };
+      data.program = normalizeProgram(JSON.parse(JSON.stringify(RUNNER_PROGRAM)));
+      data.programSource = RUNNER_PROGRAM_ID;
+      if (!data.cycle) data.cycle = { start: toDateKey(cycleStartSunday()), num: 1 };
+      saveData(data);
+      showToast("התוכנית נטענה ✓");
+      refreshAfterProgramChange();
+      return true;
     }
     function friendBuiltinProgram(mode) {
       return (mode || friendProgramMode()) === "ul" ? FRIEND_UL_PROGRAM : FRIEND_FB_PROGRAM;
@@ -6697,7 +6941,9 @@
       document.getElementById("profile-active-note").textContent = `פרופיל פעיל: ${p.name}. לכל פרופיל תוכנית, היסטוריה, מחזור, סטופר וגיבויים משלו.`;
       document.getElementById("profile-switch-list").innerHTML = Object.keys(pr).filter(id => id !== ACTIVE_PROFILE_ID).map(id => pr[id].created
         ? `<button class="btn btn-outline" style="margin-top:8px;" onclick="switchProfile('${id}')">⇄ מעבר ל: ${esc(pr[id].name)}</button>`
-        : `<button class="btn btn-outline" style="margin-top:8px;" onclick="${id === "p3" ? "createFriendProfile('')" : "createPartnerProfile('')"}; switchProfile('${id}')">${id === "p3" ? "🏀" : "🌸"} יצירת פרופיל חדש: ${esc(pr[id].name)}</button>`).join("");
+        : `<button class="btn btn-outline" style="margin-top:8px;" onclick="${id === "p4" ? "createRunnerProfile('')" : (id === "p3" ? "createFriendProfile('')" : "createPartnerProfile('')")}; switchProfile('${id}')">${id === "p4" ? "⚽" : (id === "p3" ? "🏀" : "🌸")} יצירת פרופיל חדש: ${esc(pr[id].name)}</button>`).join("");
+      const barcaOpt = document.querySelector('#pf-theme option[value="barca"]'); // the Barcelona look belongs to Ohad's profile only
+      if (barcaOpt) { barcaOpt.hidden = ACTIVE_PROFILE_ID !== "p4"; barcaOpt.disabled = ACTIVE_PROFILE_ID !== "p4"; }
       document.getElementById("pf-name").value = p.name;
       document.getElementById("pf-title").value = p.title || "";
       document.getElementById("pf-theme").value = p.theme;
@@ -6842,6 +7088,46 @@
       box.innerHTML = h;
     }
 
+
+    // ========== V35: Ohad's guide ==========
+    function runnerSetsText(e) {
+      if (e.type === "normal") {
+        const hs = heavyCount(e), w = e.warmups != null ? e.warmups : 2, d = e.drops != null ? e.drops : 2;
+        return `${w ? w + " חימום + " : ""}${hs}×${e.repMin}-${e.repMax}${d ? " + " + (d === 1 ? "דרופ" : d + " דרופים") + " (~25%)" : ""}`;
+      }
+      return `${setCountOf(e)}×${e.repMin}-${e.repMax}`;
+    }
+    function renderRunnerGuide(box) {
+      const prog = getProgram();
+      const c = getCycleInfo();
+      const week = c ? c.week : null;
+      const isLeg = e => RUNNER_LEG_NAMES.includes(e.origName || e.name);
+      let h = `<div class="section-title">הרעיון</div><div class="card g-text"><ul>
+        <li>3 ימי כוח בשבוע לרץ מרתון / אולטרה: <b>A ← B ← C</b> בסבב (בלי ימים קבועים – האפליקציה מראה מה הבא בתור). מומלץ: ראשון / שלישי / חמישי, ולא ביום לפני ריצה ארוכה או איכותית.</li>
+        <li><b>רגליים ותאומים:</b> אף פעם לא לכשל, בלי דרופים, RIR 2-3, מנוחה 2-3 דק׳, עלייה מהירה (אקספלוסיבית) וירידה בשליטה. המטרה: כוח וחוסן בלי עייפות שפוגעת בריצה.</li>
+        <li><b>פלג עליון ובטן:</b> הסט האחרון RIR 0-1 (בדרופ – עד כשל טכני), מנוחה 1.5-2 דק׳.</li>
+        <li>אין משקלי פתיחה מוכנים. בסשן הראשון של כל תרגיל בוחרים משקל שמתאים ל-RIR היעד, ומשם ההתקדמות מחושבת אוטומטית.</li></ul></div>`;
+      prog.workouts.forEach(w => {
+        h += `<div class="section-title">${esc(w.name)}</div><div class="card">` + guideTable(["תרגיל", "סטים × חזרות", "RIR"],
+          w.exercises.map(e => [esc(e.name) + (isLeg(e) ? " 🦵" : ""), runnerSetsText(e), esc(e.rir || "")])) + `</div>`;
+      });
+      h += `<div class="section-title">חימום והחזרות לרגל</div><div class="card g-text"><ul>
+        <li>סקוואט: חימום 50% × 8 ואז 75% × 4. דדליפט: חימום 50% × 5 ואז 75% × 3. בשאר התרגילים עם חימום – סט אחד של כ-60% × 8.</li>
+        <li>בולגרי, מכרע ועקבים ברגל אחת: החזרות הן לכל רגל, מתחילים מהרגל החלשה ורושמים אותה. בחתירה ביד אחת: הדרופ מיד על אותה יד, ואז עוברים ליד השנייה.</li>
+        <li>הרמות עקבים: עצירה של 2 שנ׳ בנקודה התחתונה (מתיחה מלאה).</li></ul></div>`;
+      h += `<div class="section-title">מחזור ושבועות מיוחדים</div><div class="card">` + guideTable(["שבועות", "מה עושים"], [
+        ["1-2", "סט אחד פחות בכל תרגיל רגליים (האפליקציה מורידה לבד). עליון כרגיל."],
+        ["3-6", "עבודה מלאה לפי התוכנית."],
+        ["7 (דילואד)", "בערך חצי מהסטים, בלי דרופים, 10% פחות משקל, RIR 3-4. המחזור באפליקציה קבוע: 6 שבועות + שבוע הורדה."]
+      ], week == null ? -1 : (week <= 2 ? 0 : (week <= 6 ? 1 : 2))) +
+        `<p class="g-muted">שבוע ריצה כבד או שבוע תחרות (בכל שבוע במחזור): חותכים את הרגליים ל-1-2 סטים לתרגיל. בכל תרגיל: ⚙️ ״ערוך תרגיל / סטים״ ← שינוי להיום. פלג עליון אפשר להשאיר.</p>
+        <button class="btn btn-sm btn-outline" onclick="openCycleModal()">📅 ניהול מחזור (קבע שבוע / מחזור חדש)</button></div>`;
+      h += `<div class="section-title">התקדמות</div><div class="card g-text"><ul>
+        <li>פרוגרסיה כפולה לפי הסט הכבד הראשון: מעל הטווח ← מוסיפים קפיצה (מוט 5 ק״ג, משקולות 2, כבל 2.5, מכונה 5), בתוך הטווח ← אותו משקל ועוד חזרה, מתחת לטווח ← מורידים.</li>
+        <li>ברגליים שומרים על RIR 2-3: אם הסט היה קשה מהיעד – לא מוסיפים משקל גם אם הגעת לחזרות.</li>
+        <li>אימוני הורדה לא נחשבים בחישוב ההתקדמות.</li></ul></div>`;
+      box.innerHTML = h;
+    }
 
     function renderFriendGuide(box) {
       const data = getData();
