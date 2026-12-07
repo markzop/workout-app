@@ -320,6 +320,8 @@
       align-items: center;
       margin-bottom: 12px;
     }
+    .set-row.no-weight { grid-template-columns: 90px 1fr; }
+    .set-row.no-weight input[id^="dw"] { display: none; }
 
     .set-label {
       font-size: 0.9rem;
@@ -973,6 +975,7 @@
     body.theme-barca .cal-day.workout-A { background: rgba(237, 187, 0, 0.22); }
     body.theme-barca .cal-day.workout-B { background: rgba(79, 143, 224, 0.3); }
     body.theme-barca .cal-day.workout-C { background: rgba(224, 48, 111, 0.28); }
+    body.theme-barca .cal-day.workout-D { background: rgba(165, 0, 68, 0.28); }
     body.theme-barca .cal-header button, body.theme-barca .icon-btn { background: rgba(19, 34, 76, 0.9); color: #EDBB00; }
     body.theme-barca .suggest-box { background: rgba(0, 77, 152, 0.5); border-color: rgba(237, 187, 0, 0.55); }
     body.theme-barca .next-card { background: linear-gradient(100deg, rgba(165, 0, 68, 0.55), rgba(0, 77, 152, 0.6)); border-color: #EDBB00; box-shadow: 0 6px 22px rgba(237, 187, 0, 0.12); }
@@ -1512,7 +1515,7 @@
       <input type="text" id="chooser-p3-name" class="form-input" maxlength="40" autocomplete="off" value="הפרופיל של סער" oninput="document.getElementById('choose-p3-name').textContent = this.value.trim() || 'הפרופיל של סער'" />
       <button class="btn profile-choice barca" id="choose-p4" onclick="chooseProfile('p4')">
         <span class="pc-name" id="choose-p4-name">הפרופיל של אוהד</span>
-        <span class="pc-sub">כוח לרץ מרתון / אולטרה · סבב 3 אימונים · עיצוב ברצלונה</span>
+        <span class="pc-sub">כוח לרץ מרתון / אולטרה · 3 בחדר + מוצ״ש בבית · עיצוב ברצלונה</span>
       </button>
       <label class="form-label" for="chooser-p4-name">השם של הפרופיל של אוהד (אפשר לשנות)</label>
       <input type="text" id="chooser-p4-name" class="form-input" maxlength="40" autocomplete="off" value="הפרופיל של אוהד" oninput="document.getElementById('choose-p4-name').textContent = this.value.trim() || 'הפרופיל של אוהד'" />
@@ -1657,8 +1660,9 @@
     const FRIEND_UL_PROGRAM = {"version":1,"workouts":[{"id":"A","name":"אימון 1 – עליון","desc":"לחיצת חזה במוט • פולי עליון • לחיצת חזה עליונה • חתירה עם תמיכת חזה • הרחקה לצדדים • בייסיאן • פשיטת מרפק","exercises":[{"name":"לחיצת חזה במוט","type":"topback","warmups":2,"backoffs":2,"repMin":6,"repMax":10,"increment":5,"equip":"barbell","rir":"0-1","notes":"שכמות למטה ואחורה, רגליים יציבות, המוט לקו הפטמות. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"מתח / פולי עליון","type":"topback","warmups":1,"backoffs":2,"repMin":8,"repMax":12,"increment":5,"equip":"machine","rir":"0-1","notes":"מתח אם אפשר (רושמים משקל גוף + תוספת, או 0 למשקל גוף בלבד). אחרת פולי עליון. אחיזה רחבה או ניטרלית, חזה מורם, בלי תנופה. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"לחיצת חזה עליונה במשקולות","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":2,"equip":"db","rir":"0-1","notes":"ספסל 30-45°, כתפיים למטה, טווח מלא שנוח לכתף. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"חתירה עם תמיכת חזה","type":"topback","warmups":1,"backoffs":1,"repMin":8,"repMax":12,"increment":5,"equip":"machine","rir":"0-1","notes":"מכונה או טי-בר עם תמיכת חזה. גב ניטרלי, מושכים עם השכמות. מנוחה 2-2.5 דק׳ בסטים כבדים."},{"name":"הרחקה לצדדים","type":"normal","warmups":0,"drops":2,"repMin":12,"repMax":15,"increment":2,"equip":"db","rir":"0-1","notes":"משקולות או כבל. בלי תנופה, מרפק רך. דרופים כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"כפיפת מרפק בייסיאן בכבל","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":12,"increment":2.5,"equip":"cable","rir":"0-1","notes":"כבל מאחורי הגוף (Bayesian), מרפק יציב, מתיחה בקדמת הזרוע. דרופ כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"פשיטת מרפק מעל הראש בכבל עם חבל","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":12,"increment":2.5,"equip":"cable","rir":"0-1","notes":"חבל מעל הראש, מרפקים יציבים. דרופ כ-20-25%. מנוחה 60-90 שנ׳."}]},{"id":"B","name":"אימון 2 – תחתון","desc":"סקוואט • דדליפט רומני • לאנץ' בולגרי • כפיפת ברך • פשיטת ברך • הרמת עקבים • הרמות רגליים במתח","exercises":[{"name":"סקוואט עם מוט על הגב","type":"topback","warmups":2,"backoffs":2,"repMin":5,"repMax":8,"increment":5,"equip":"barbell","rir":"0-1","notes":"ברכיים בקו כפות הרגליים, גב ניטרלי, יורדים לפחות למקביל. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"דדליפט רומני","type":"topback","warmups":2,"backoffs":1,"repMin":6,"repMax":10,"increment":5,"equip":"barbell","rir":"0-1","notes":"גב ניטרלי, מוט צמוד לרגליים, מתיחה בירך האחורית, ברכיים רכות. מנוחה 2-2.5 דק׳ בסטים כבדים. קפיצות משקל במוט: 5 ק״ג (בסיס); 10 ק״ג כשעוברים את הטווח ב-2+ חזרות."},{"name":"לאנץ' בולגרי","type":"simple","warmups":0,"setCount":3,"repMin":8,"repMax":12,"increment":2,"rir":"1","notes":"לכל רגל. רגל אחורית על ספסל, גוף נוטה מעט קדימה, דוחפים מהעקב. מנוחה 60-90 שנ׳. בין רגליים; כ-2 דק׳ בין סטים.","equip":"db"},{"name":"כפיפת ברך בישיבה","type":"normal","warmups":1,"drops":1,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"גוף נוטה מעט קדימה, שליטה מלאה. דרופ כ-20-25%. טווח 10-15. מנוחה 60-90 שנ׳."},{"name":"פשיטת ברך במכונה","type":"normal","warmups":0,"drops":1,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"טווח מלא, שליטה בירידה. דרופ כ-20-25%. טווח 10-15. מנוחה 60-90 שנ׳."},{"name":"הרמת עקבים","type":"normal","warmups":0,"drops":2,"repMin":10,"repMax":15,"increment":5,"equip":"machine","rir":"0-1","notes":"בעמידה או בישיבה. טווח מלא, עצירה קצרה למעלה. דרופים כ-20-25%. מנוחה 60-90 שנ׳."},{"name":"הרמות רגליים במתח","type":"simple","warmups":0,"setCount":3,"repMin":10,"repMax":15,"increment":2.5,"rir":"2","notes":"תלייה יציבה, בלי נדנוד. ברכיים לכיוון החזה או רגליים ישרות לפי נוחות. 3 × 10-15.","equip":"bw"}]}],"accessories":[],"accessoryByDay":[null,null,null,null,null,null,null]};
 
     // ===== V35: Ohad (runner) – 3 strength days: A → B → C in rotation. Legs never to failure; upper body / abs close to failure. =====
-    const RUNNER_PROGRAM_ID = "runner-ohad-v1";
+    const RUNNER_PROGRAM_ID = "runner-ohad-v2";
     const RUNNER_LEG_NAMES = ["סקוואט עם מוט", "סקוואט בולגרי עם משקולות", "הרמת עקבים בעמידה ברגל אחת", "דדליפט עם מוט", "הרמת עקבים בישיבה", "מכרע לאחור עם משקולות", "היפ תראסט עם מוט", "הרמת עקבים בעמידה כבדה"];
+    const RUNNER_JUMP_NAMES = ["קפיצות פוגו", "קפיצות סקוואט", "קפיצות מכרע מתחלפות", "נתרות על רגל אחת במקום", "קפיצות סקייטר לצדדים"];
     const RUNNER_PROGRAM = (() => {
       const LEG = "רגליים: בלי כשל ובלי דרופים, RIR 2-3, מנוחה 2-3 דק׳, עלייה מהירה (אקספלוסיבית) וירידה בשליטה. שבועות 1-2: סט אחד פחות (האפליקציה מורידה לבד). שבוע ריצה כבד / תחרות: 1-2 סטים בלבד (דרך ״ערוך תרגיל / סטים״ להיום).";
       const UP = "פלג עליון: מנוחה 1.5-2 דק׳, הסט האחרון RIR 0-1.";
@@ -1716,10 +1720,39 @@
         ex({ name: "פטישים", type: "simple", equip: "db", setCount: 2, repMin: 10, repMax: 12, increment: 2, rir: "1-2",
           notes: "2 סטים של 10-12, הסט האחרון RIR 0-1. מנוחה 1.5-2 דק׳." })
       ].concat(abs());
+
+      const PLYO = "קפיצות בהתחלה, כשהרגליים רעננות. איכות מקסימלית, נחיתה רכה ושקטה. מנוחה מלאה 60–90 שנ׳ בין הסטים. עוצרים את הסט אם הנחיתות נהיות כבדות או רועשות. בלי דרופים, RIR 2-3. בערך 100 מגעים ברגל באימון מלא. שבועות 1-2: סט אחד פחות בכל קפיצה (האפליקציה מורידה לבד). אם באותו שבת הייתה ריצה ארוכה או קשה: חצי מהקפיצות או מדלגים עליהן (דרך ״ערוך תרגיל / סטים״ להיום). בלי משקל – רושמים רק חזרות. הקפיצות לא נכנסות לפרוגרסיית משקל.";
+      const HOME = "אימון בית במוצ״ש, בלי משקולות ומכונות. ציוד: משקל גוף, מיני-בנד, ספה או כיסא. רגליים RIR 2-3, בלי דרופים.";
+      const plyoEx = o => ex(Object.assign({ type: "simple", equip: "bw", drops: 0, warmups: 0, increment: 2.5, rir: "2-3", rest: "60-90 שנ׳", noWeight: true, plyo: true }, o));
+      const homeEx = o => ex(Object.assign({ type: "simple", equip: "bw", drops: 0, warmups: 0, increment: 2.5, rir: "2-3", rest: "1-2 דק׳", noWeight: true }, o));
+      const D = [
+        plyoEx({ name: "קפיצות פוגו", setCount: 3, repMin: 10, repMax: 10,
+          notes: "קפיצות קרסול קצרות ומהירות, ברכיים כמעט ישרות, מנתרים מהקרסול (לא מכיפוף ברך עמוק). 3×10. " + PLYO }),
+        plyoEx({ name: "קפיצות סקוואט", setCount: 3, repMin: 5, repMax: 5,
+          notes: "גובה מקסימלי בכל חזרה, מאפסים בין החזרות (לא באונץ׳ רצוף). 3×5. " + PLYO }),
+        plyoEx({ name: "קפיצות מכרע מתחלפות", setCount: 2, repMin: 4, repMax: 4,
+          notes: "2×4 לכל רגל, מתחלפים. מתחילים מהרגל החלשה ורושמים אותה. " + PLYO }),
+        plyoEx({ name: "נתרות על רגל אחת במקום", setCount: 2, repMin: 6, repMax: 6,
+          notes: "2×6 לכל רגל במקום. מתחילים מהרגל החלשה ורושמים אותה. " + PLYO }),
+        plyoEx({ name: "קפיצות סקייטר לצדדים", setCount: 2, repMin: 5, repMax: 5,
+          notes: "2×5 לכל צד, נחיתה רכה ויציבה על רגל אחת. " + PLYO }),
+        homeEx({ name: "הליכה לצדדים עם מיני-בנד", setCount: 2, repMin: 12, repMax: 15,
+          notes: "מיני-בנד מעל הברכיים או סביב הקרסוליים. חזה זקוף, ברכיים רכות, בלי לגרור רגליים. 2×12 צעדים לכל צד (מתקדמים עד 15). " + HOME }),
+        homeEx({ name: "גשר ישבן ברגל אחת", setCount: 2, repMin: 12, repMax: 15,
+          notes: "2×12 לכל רגל (מתקדמים עד 15). סחיטה למעלה, בלי לקשת את הגב התחתון. מתחילים מהרגל החלשה ורושמים אותה. " + HOME }),
+        homeEx({ name: "נורדיק המסטרינג", setCount: 2, repMin: 4, repMax: 6,
+          notes: "עקבים מתחת לספה (או משהו יציב), ירידה איטית כמה שאפשר, ידיים מוכנות לתפוס קדימה. 2×4-6. " + HOME }),
+        ex({ name: "פלאנק קופנהגן", type: "timed", equip: "bw", setCount: 2, repMin: 20, repMax: 30, increment: 2.5, rir: "2-3", rest: "1-2 דק׳", noWeight: true,
+          topTip: "בסוף הטווח (30 שנ׳): סט נוסף או גרסה קשה יותר – בלי משקל ועוד זמן מעבר ל-30 שנ׳.",
+          notes: "רגל על ספה או כיסא, הגוף בקו ישר. 2×20 שנ׳ לכל צד (מתקדמים עד 30 שנ׳). רושמים שניות, בלי משקל. " + HOME }),
+        homeEx({ name: "דד באג", setCount: 2, repMin: 10, repMax: 15,
+          notes: "גב תחתון דבוק לרצפה, מוציאים יד נגדית ורגל נגדית בלי שהאגן יזוז. 2×10 לכל צד (מתקדמים עד 15). " + HOME })
+      ];
       return { version: 1, workouts: [
         { id: "A", name: "אימון 1 – סקוואט + חזה + גב", desc: "סקוואט • בולגרי • עקבים ברגל אחת • חזה • חתירה • הרחקות • בטן", exercises: A },
         { id: "B", name: "אימון 2 – דדליפט + משיכה + ידיים", desc: "דדליפט • עקבים בישיבה • פולי עליון • חזה בשיפוע • יד קדמית ואחורית • בטן", exercises: B },
-        { id: "C", name: "אימון 3 – חד-רגלי + כתפיים", desc: "מכרע • היפ תראסט • עקבים כבד • חתירה ביד אחת • כתפיים • פייס פול • פטישים • בטן", exercises: C }
+        { id: "C", name: "אימון 3 – חד-רגלי + כתפיים", desc: "מכרע • היפ תראסט • עקבים כבד • חתירה ביד אחת • כתפיים • פייס פול • פטישים • בטן", exercises: C },
+        { id: "D", name: "אימון 4 – בית (מוצ״ש)", desc: "קפיצות • מיני-בנד • המסטרינג • פלאנק • דד באג · כ-30-35 דק׳ בבית", exercises: D }
       ], accessories: [], accessoryByDay: [null, null, null, null, null, null] };
     })();
 
@@ -1814,6 +1847,8 @@
       if (typeof e.topTip === "string" && e.topTip.trim()) out.topTip = e.topTip.trim().slice(0, 300); // v13: tip at the top of a timed range
       if (Array.isArray(e.warmReps) && e.warmReps.length === 2 && e.warmReps.every(x => parseInt(x, 10) >= 1 && parseInt(x, 10) <= 30)) out.warmReps = e.warmReps.map(x => parseInt(x, 10)); // v35: warm-up reps (50% / 75%)
       if (typeof e.rest === "string" && e.rest.trim()) out.rest = e.rest.trim().slice(0, 16); // v35: rest text shown in hints
+      if (e.noWeight) out.noWeight = true; // v37: bodyweight / band – reps or seconds only, no weight field or suggestions
+      if (e.plyo) out.plyo = true;         // v37: jumps – quality prescription, never enter weight progression
       if (EQUIP[e.equip]) out.equip = e.equip;     // label + default step; the step itself is `increment`
       if (out.equip === "machine_lb" || e.unit === "lb") out.unit = "lb";
       const stack = normalizeStack(e.stack);
@@ -2021,7 +2056,7 @@
         if (M[id]) return M[id];
       }
       if (document.body && document.body.classList.contains("theme-barca")) {
-        const M = { A: "#EDBB00", B: "#4f8fe0", C: "#e0306f" };
+        const M = { A: "#EDBB00", B: "#4f8fe0", C: "#e0306f", D: "#A50044" };
         if (M[id]) return M[id];
       }
       if (id === "A") return "#e11d48";
@@ -2669,7 +2704,7 @@
       for (let i = 1; i <= count; i++) {
         const prev = prefill[i - 1] || {};
         container.innerHTML += `
-          <div class="set-row" id="dyn-row-${i}">
+          <div class="set-row${currentDef && currentDef.noWeight ? " no-weight" : ""}" id="dyn-row-${i}">
             <div class="set-label ${labelClass}">סט ${i}</div>
             <input type="number" id="dw${i}" placeholder="${ph.w}" inputmode="decimal" value="${(logMode === "cardio" ? prev.level : prev.weight) || ""}" />
             <input type="number" id="dr${i}" placeholder="${repsPlaceholder}" inputmode="numeric" value="${prev.reps || ""}" />
@@ -2692,7 +2727,7 @@
       delete removedDynStash[dynamicSetCount];
       // insertAdjacentHTML (not innerHTML +=) so values already typed in other rows are kept
       document.getElementById("dynamic-sets-container").insertAdjacentHTML("beforeend", `
-        <div class="set-row" id="dyn-row-${dynamicSetCount}">
+        <div class="set-row${currentDef && currentDef.noWeight ? " no-weight" : ""}" id="dyn-row-${dynamicSetCount}">
           <div class="set-label ${labelClass}">סט ${dynamicSetCount}</div>
           <input type="number" id="dw${dynamicSetCount}" placeholder="${ph.w}" inputmode="decimal" value="${esc(back.w)}" />
           <input type="number" id="dr${dynamicSetCount}" placeholder="${repsPlaceholder}" inputmode="numeric" value="${esc(back.r)}" />
@@ -2805,19 +2840,21 @@
       document.getElementById("rir-actual-row").classList.toggle("hidden", logMode === "cardio");
       document.getElementById("cardio-extra").classList.toggle("hidden", logMode !== "cardio");
       document.getElementById("cardio-hr").value = "";
-      document.getElementById("fill-rec-btn").classList.toggle("hidden", logMode === "cardio");
+      document.getElementById("fill-rec-btn").classList.toggle("hidden", logMode === "cardio" || !!(def.noWeight));
 
       if (isDyn) {
         document.getElementById("dynamic-sets").classList.remove("hidden");
         document.getElementById("log-type-label").textContent = isMeasureType(logMode) ? MEASURE_TYPES[logMode].label :
           (logMode === "max" ? "סטים של מקסימום חזרות (אפשר להוסיף)" : "סטים רגילים (אפשר להוסיף)");
         document.getElementById("dynamic-hint").textContent =
+          def.noWeight ? (logMode === "timed" ? "רושמים רק שניות, בלי משקל." : "רושמים רק חזרות, בלי משקל.") :
           logMode === "max" ? "* במקבילים ובהרמות רגליים אפשר להשאיר את המשקל ריק" :
           (logMode === "timed" ? "משקל – רק אם יש (למשל משקל הכבל). העמודה השנייה = שניות." :
           (logMode === "distance" ? "משקל = המשקולת ביד. העמודה השנייה = מטרים." :
           (logMode === "cardio" ? "רמה/שיפוע = המספר במכשיר · דקות = הזמן בזון 2." : "")));
-        const count = def.setCount != null ? def.setCount
+        let count = def.setCount != null ? def.setCount
           : (lastDyn ? Math.max(3, last.sets.filter(s => s).length) : 3);
+        if (currentPlan && currentPlan.s && currentPlan.s.setCount) count = Math.max(count, currentPlan.s.setCount);
         renderDynamicSets(count, lastDyn ? last.sets : []);
       } else {
         document.getElementById("normal-sets").classList.remove("hidden");
@@ -2979,7 +3016,7 @@
           if (!(w || r)) { sets.push(null); continue; }
           const rv = r ? (meas ? Math.round(parseFloat(r) * 10) / 10 : parseInt(r)) : null;
           if (logMode === "cardio") sets.push({ weight: null, reps: rv, level: w ? parseFloat(w) : null }); // first box = level / incline
-          else sets.push({ weight: w ? parseFloat(w) : null, reps: rv });
+          else sets.push({ weight: (currentDef && currentDef.noWeight) ? null : (w ? parseFloat(w) : null), reps: rv });
         }
       } else {
         for (let i = 1; i <= 3 + normalDrops; i++) {
@@ -3005,6 +3042,8 @@
       const extra = {};
       if (currentDef && currentDef.deload) extra.deload = true;
       if (currentDef && currentDef.light) extra.light = true;
+      if (currentDef && currentDef.noWeight) extra.noWeight = true;
+      if (currentDef && currentDef.plyo) extra.plyo = true;
       if (currentDef && logMode === "normal" && heavyCount(currentDef) > 1) extra.heavySets = heavyCount(currentDef);
       if (currentDef && logMode === "normal" && showCalfPartialsSet(currentDef)) extra.lengthenedPartials = true;
       if (currentDef && currentDef.abStraight && isDynType(logMode)) {
@@ -3676,7 +3715,7 @@
           if (!entry?.date) return;
           const k = weekStartKey(entry.date);
           const day = toDateKey(new Date(entry.date));
-          const v = isMeasureType(entry.type) ? 0 : (getSessionIntensity(entry).value || 0); // seconds/minutes are not kg×reps
+          const v = isMeasureType(entry.type) || entry.noWeight || entry.plyo ? 0 : (getSessionIntensity(entry).value || 0); // seconds/minutes / bodyweight home work are not kg×reps
           if (k === thisKey) { thisVol += v; thisDays.add(day); }
           if (k === lastKey) { lastVol += v; lastDays.add(day); }
         });
@@ -3701,7 +3740,7 @@
       const lastVol = last ? getSessionIntensity(last).value : null;
       const prevVol = prev ? getSessionIntensity(prev).value : null;
       const lastHeavy = last ? getHeavySet(last) : { weight: null, reps: null };
-      const oneRm = last && isMeasureType(last.type) ? null : estimate1RM(lastHeavy.weight, lastHeavy.reps);
+      const oneRm = last && (isMeasureType(last.type) || last.noWeight || last.plyo) ? null : estimate1RM(lastHeavy.weight, lastHeavy.reps);
       return { prVol, prHeavy, prReps, lastVol, prevVol, lastHeavy, oneRm, change: pctChange(lastVol, prevVol) };
     }
 
@@ -4123,7 +4162,56 @@
     }
 
     // Double progression from last session's working set (deload sessions ignored).
+    function isNoWeightDef(def) { return !!(def && (def.noWeight || def.plyo)); }
+    function isRunnerJumpDef(def) {
+      return !!(def && (def.plyo || RUNNER_JUMP_NAMES.includes(def.name) || RUNNER_JUMP_NAMES.includes(def.origName)));
+    }
+    // v37: bodyweight / band / holds – progress by reps or seconds (and an extra set at the top of the range). Never a weight.
+    // Jumps keep the prescribed reps (quality, ~100 contacts) and never enter weight / e1RM progression.
+    function noWeightSuggestion(logs, def, opts) {
+      if (isMeasureType(def.type)) {
+        const s = measureSuggestion(logs, def, opts);
+        if (s) s.weight = null;
+        return s;
+      }
+      const all = (logs || []).filter(e => getWorkingSet(e));
+      const normal = all.filter(e => !e.deload && !e.light);
+      const entries = normal.length ? normal : all;
+      const lastE = entries.length ? entries[entries.length - 1] : null;
+      const last = lastE ? getWorkingSet(lastE) : null;
+      const lo = def.repMin, hi = def.repMax;
+      const n0 = setCountOf(def);
+      const lastSets = lastE && lastE.sets ? lastE.sets.filter(s => s && s.reps != null).length : n0;
+      const did = r => `${r} חזרות`;
+      if (isRunnerJumpDef(def)) {
+        if (opts && opts.deload && last && last.reps != null)
+          return { weight: null, reps: last.reps, kind: "deload", rule: "שבוע הורדה: חצי מהסטים, אותן חזרות. לא מתקדמים השבוע.",
+            explain: `בפעם הקודמת: ${did(last.reps)} ← השבוע (הורדה): אותן חזרות, פחות סטים.` };
+        if (!last || last.reps == null) return null;
+        const r = hi || last.reps;
+        return { weight: null, reps: r, kind: "same", rule: "קפיצות: איכות, לא עומס. נשארים באותן חזרות. הקפיצות לא נכנסות לפרוגרסיית משקל.",
+          explain: `בפעם הקודמת: ${did(last.reps)} ← היום: ${did(r)} (אותו יעד, בלי פרוגרסיית משקל).` };
+      }
+      if (!last || last.reps == null) return null;
+      if (opts && opts.deload)
+        return { weight: null, reps: last.reps, kind: "deload", rule: "שבוע הורדה: חצי מהסטים, אותן חזרות. לא מתקדמים השבוע.",
+          explain: `בפעם הקודמת: ${did(last.reps)} ← השבוע (הורדה): ${did(last.reps)}` };
+      const rule = "שיטה: בלי משקל. בתוך הטווח מוסיפים חזרה; בסוף הטווח – סט נוסף וחוזרים לתחילת הטווח.";
+      if (last.reps >= hi) {
+        const n = Math.min(8, Math.max(n0, lastSets) + 1);
+        return { weight: null, reps: lo, setCount: n, kind: "set", rule,
+          explain: `בפעם הקודמת: ${did(last.reps)} (סוף הטווח ${lo}-${hi}) ← היום: ${n} סטים × ${lo} חזרות (סט נוסף).` };
+      }
+      if (last.reps >= lo) {
+        const r = Math.min(last.reps + 1, hi);
+        return { weight: null, reps: r, kind: "rep", rule,
+          explain: `בפעם הקודמת: ${did(last.reps)} (בתוך הטווח ${lo}-${hi}) ← היום: ${r} חזרות` };
+      }
+      return { weight: null, reps: lo, kind: "short", rule,
+        explain: `בפעם הקודמת: ${did(last.reps)} (מתחת לטווח ${lo}-${hi}) ← היום: ${lo} חזרות` };
+    }
     function computeSuggestion(logs, def, opts) {
+      if (isNoWeightDef(def)) return noWeightSuggestion(logs, def, opts);
       if (isMeasureType(def.type)) return measureSuggestion(logs, def, opts);
       if (isWideCableRow(def) && !(logs || []).some(e => getWorkingSet(e))) return wideRowEstimate(def, { deload: !!(opts && opts.deload) });
       const cableStart = cableCrunchFirstSuggestion(logs, def, opts);
@@ -4275,6 +4363,9 @@
     function applySuggestion() {
       const s = currentSuggestion;
       if (!s) return;
+      if (s.setCount && isDynType(logMode)) {
+        while (dynamicSetCount < Math.min(8, s.setCount)) addDynamicSet();
+      }
       const setPair = (wId, rId) => {
         const w = document.getElementById(wId), r = document.getElementById(rId);
         if (w && s.weight != null) w.value = fmtKg(s.weight);
@@ -4752,13 +4843,15 @@
       if (!def || !isRunnerProfile()) return def;
       const c = getCycleInfo();
       if (!c || c.deload || !c.early) return def;
-      if (!RUNNER_LEG_NAMES.includes(def.origName || def.name) && !RUNNER_LEG_NAMES.includes(def.name)) return def;
+      const jump = isRunnerJumpDef(def);
+      const leg = RUNNER_LEG_NAMES.includes(def.origName || def.name) || RUNNER_LEG_NAMES.includes(def.name);
+      if (!jump && !leg) return def;
       const d = Object.assign({}, def);
       if (d.type === "normal") {
         if (o && o.heavySets != null) return def;
         const hs = heavyCount(d);
         if (hs > 1) { d.heavySets = hs - 1; }
-      } else if (d.type === "simple" || d.type === "max") {
+      } else if (d.type === "simple" || d.type === "max" || d.type === "timed") {
         if (o && o.setCount != null) return def;
         const n = setCountOf(d);
         if (n > 1) { d.setCount = n - 1; }
@@ -5202,7 +5295,7 @@
       accessoryByDay: ["calves", "abs", "calves", "abs", "calves", "abs", null]
     };
     const CYCLE_WEEKS = 6; // + week 7 = deload
-    const REST = { warm: "כדקה", top: "2.5-3 דק׳", backoff: "2 דק׳", heavy: "1.5-2 דק׳", drop: "0-10 שנ׳", set: "2 דק׳", core: "30-60 שנ׳" };
+    const REST = { warm: "כדקה", top: "2.5-3 דק׳", backoff: "2 דק׳", heavy: "1.5-2 דק׳", drop: "0-10 שנ׳", set: "2 דק׳", core: "30-60 שנ׳", plyo: "60-90 שנ׳" };
 
     function parseDateKey(k) {
       const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || "");
@@ -5652,10 +5745,10 @@
             if (w && def.type !== "cardio") currentRecs["dw" + i] = w;
             put("dhint-" + i, def.type === "cardio"
               ? `🎯 ${tgt}${w != null ? ` · רמה ${fmtKg(w)}` : ""} · זון 2 – אפשר לדבר במשפטים מלאים`
-              : `🎯 ${w ? kg(w) + " × " : ""}${tgt} · ${rirTxt(rirFor("simple", def, cyc))} · מנוחה ${REST.core}`);
+              : `🎯 ${w && !def.noWeight ? kg(w) + " × " : ""}${tgt} · ${rirTxt(rirFor("simple", def, cyc))} · מנוחה ${restOf(def, "core")}`);
             continue;
           }
-          if (w) currentRecs["dw" + i] = w;
+          if (w && !def.noWeight) currentRecs["dw" + i] = w;
           const what = def.type === "max"
             ? `עד כשל טכני${w ? ` · ${kg(w)}` : ""}${plan.reps ? ` · יעד ${plan.reps} חזרות` : ""}`
             : `${w ? kg(w) + " × " : ""}${plan.reps != null ? plan.reps : repRange(def)}`;
@@ -5733,13 +5826,21 @@
         steps.push("טכניקה: הישבן דבוק למושב והאגן נעול במקום. דוחף את הכריות למטה עם החזה – לא עם הידיים. מגלגל את עמוד השדרה למטה חוליה אחר חוליה ומקרב את הצלעות לאגן. לא מושך עם מכופפי הירך. נושף את כל האוויר בכיווץ, ועולה בשליטה עד מתיחה מלאה.");
         steps.push("למה ככה: מה שבונה שריר זה קרבה לכשל, טווח תנועה מלא (במיוחד במתיחה) ועומס שעולה עם הזמן – לא טמפו קיצוני. טמפו איטי מדי רק מכריח משקל נמוך ופחות חזרות איכותיות.");
       } else {
-        steps.push(`${setCountOf(def)} סטים: ${tgt} (טווח ${repRange(def)}), ${rirTxt(rirFor("simple", def, cyc))}. מנוחה ${restOf(def, "set")} בין הסטים.`);
+        steps.push(`${setCountOf(def)} סטים: ${tgt} (טווח ${repRange(def)}), ${rirTxt(rirFor("simple", def, cyc))}. מנוחה ${restOf(def, def.plyo ? "plyo" : "set")} בין הסטים.`);
+        if (def.plyo) steps.push("איכות מעל כמות: נחיתה רכה ושקטה. עוצרים את הסט אם הנחיתות נהיות כבדות או רועשות. בלי פרוגרסיית משקל.");
+        else if (def.noWeight) steps.push("בלי משקל: רושמים רק חזרות. בתוך הטווח מוסיפים חזרה; בסוף הטווח – סט נוסף.");
       }
-      if (def.deload) steps.push("🧘 שבוע הורדה: כ-10% פחות משקל, חצי מהסטים, בלי דרופים, RIR 3-4. לא מתקדמים השבוע.");
+      if (def.deload) steps.push(def.noWeight
+        ? "🧘 שבוע הורדה: חצי מהסטים, אותן חזרות / אותו זמן. לא מתקדמים השבוע."
+        : "🧘 שבוע הורדה: כ-10% פחות משקל, חצי מהסטים, בלי דרופים, RIR 3-4. לא מתקדמים השבוע.");
       else {
         const s = plan && plan.s;
         if (s && s.explain) steps.push(`התקדמות: ${s.explain}`);
-        if (def.abStraight) {
+        if (def.plyo) {
+          steps.push("כלל ההתקדמות: נשארים באותן חזרות (איכות, לא עומס). הקפיצות לא נכנסות לפרוגרסיית משקל.");
+        } else if (def.noWeight) {
+          steps.push("כלל ההתקדמות: בלי משקל. בתוך הטווח מוסיפים חזרה; בסוף הטווח – סט נוסף וחוזרים לתחילת הטווח.");
+        } else if (def.abStraight) {
           steps.push(`כלל ההתקדמות (עמדה בסטק ${stackSummary(def)}): כשכל ${setCountOf(def)} הסטים מגיעים ל-${def.repMax} – מוסיפים פלטה (+${fmtKg(def.increment || 15)} lb) וחוזרים ל-${def.repMin}+. מתחת ל-${def.repMin} – פלטה למטה. ב-${wt(abStackMax(def), def)} (מקסימום) – עוד חזרות, אקסצנטרי איטי, עצירה בכיווץ או פלטה ביד.`);
         } else if (s && s.kind === "stackmax") {
           steps.push("במקסימום הסטק: לא קופצים משקל. מרחיבים חזרות עד כ-20–25, מאטים את ההורדה (3–4 שנ׳), עוצרים בכיווץ מלא, או מוסיפים פלטה/משקולת ביד.");
@@ -6305,6 +6406,27 @@
       }
       return true;
     }
+    // v37: add Saturday-night home day D to Ohad's existing program. A/B/C (and their logs) stay as they are.
+    function migrateRunnerHomeDayV37() {
+      if (!isRunnerProfile()) return;
+      try {
+        const data = getData();
+        if (data.runnerHomeDayV37) return;
+        const fresh = normalizeProgram(JSON.parse(JSON.stringify(RUNNER_PROGRAM)));
+        const dayD = fresh && fresh.workouts.find(w => w.id === "D");
+        if (!dayD) { data.runnerHomeDayV37 = true; saveData(data); return; }
+        let prog = data.program ? normalizeProgram(data.program) : fresh;
+        if (prog && !prog.workouts.some(w => w.id === "D")) {
+          prog.workouts.push(JSON.parse(JSON.stringify(dayD)));
+          data.program = normalizeProgram(prog) || prog;
+        } else if (!data.program) {
+          data.program = fresh;
+        }
+        data.programSource = RUNNER_PROGRAM_ID;
+        data.runnerHomeDayV37 = true;
+        saveData(data);
+      } catch (e) { console.warn("runner home day migration failed", e); }
+    }
     function migrateMainCableCrunchV33() {
       try {
         if (!isMainProfile()) return;
@@ -6639,6 +6761,7 @@
         if (nw > lastW + 1e-9) return { weight: nw, reps: lo, kind: "top", steps: 1, rule, explain: `${head} (סוף הטווח ${range}) ← היום: ${show(nw, lo)}` };
         return { weight: lastW, reps: hi, kind: "stackmax", rule, explain: `${head} – כבר במשקולת הכבדה ביותר ← היום: ${show(lastW, hi)}, צעדים איטיים ושליטה מלאה.` };
       }
+      if (def.noWeight) return { weight: null, reps: hi, kind: "maxed", rule, explain: `${head} (סוף הטווח ${range}) ← היום: ${show(null, hi)}. סט נוסף או גרסה קשה יותר – בלי משקל.` };
       return { weight: null, reps: hi, kind: "maxed", rule, explain: `${head} (סוף הטווח ${range}) ← היום: מוסיפים משקולת ביד.` };
     }
 
@@ -6654,7 +6777,7 @@
         steps.push(`כלל ההתקדמות: +5 דק׳ בכל פעם עד ${def.repMax} דק׳. ביעד – אותו זמן, ואפשר להעלות מעט רמה/שיפוע.`);
         return steps;
       }
-      steps.push(`${setCountOf(def)} סטים × ${tgt}${plan && plan.top ? ` (${kg(plan.top)})` : ""} – טווח ${repRange(def)} ${u}, ${rirTxt(rirFor("simple", def, cyc))}. מנוחה ${REST.core} בין הסטים.`);
+      steps.push(`${setCountOf(def)} סטים × ${tgt}${plan && plan.top && !def.noWeight ? ` (${kg(plan.top)})` : ""} – טווח ${repRange(def)} ${u}, ${rirTxt(rirFor("simple", def, cyc))}. מנוחה ${restOf(def, "core")} בין הסטים.`);
       steps.push(t === "timed" ? "איכות לפני זמן: עוצרים כשהטכניקה נשברת, לא עד כשל. נושמים לאורך כל ההחזקה." : "גוף זקוף, צעדים רגועים, לא נוטים לצד.");
       if (def.deload) steps.push("🧘 שבוע הורדה: חצי מהסטים, אותו זמן/מרחק. לא מתקדמים השבוע.");
       else {
@@ -6802,7 +6925,7 @@
         sub.textContent = "ישבן · ליבה · גמישות · כושר";
       } else if (p.kind === "runner") {
         h1.textContent = p.title || "האימונים של אוהד";
-        sub.textContent = "כוח לרץ מרתון / אולטרה · סבב 3 אימונים";
+        sub.textContent = "כוח לרץ מרתון / אולטרה · 3 בחדר + מוצ״ש בבית";
       } else if (p.kind === "friend") {
         h1.textContent = p.title || "🏀 האימונים של סער";
         sub.textContent = friendProgramMode() === "ul" ? "עליון / תחתון · 2 או 4 אימונים בשבוע" : "פול באדי · 3 אימונים בשבוע";
@@ -7104,6 +7227,7 @@
 
     // ========== V35: Ohad's guide ==========
     function runnerSetsText(e) {
+      if (e.type === "timed") return `${setCountOf(e)}×${e.repMin}-${e.repMax} שנ׳`;
       if (e.type === "normal") {
         const hs = heavyCount(e), w = e.warmups != null ? e.warmups : 2, d = e.drops != null ? e.drops : 2;
         return `${w ? w + " חימום + " : ""}${hs}×${e.repMin}-${e.repMax}${d ? " + " + (d === 1 ? "דרופ" : d + " דרופים") + " (~25%)" : ""}`;
@@ -7115,29 +7239,32 @@
       const c = getCycleInfo();
       const week = c ? c.week : null;
       const isLeg = e => RUNNER_LEG_NAMES.includes(e.origName || e.name);
+      const isJump = e => isRunnerJumpDef(e);
       let h = `<div class="section-title">הרעיון</div><div class="card g-text"><ul>
-        <li>3 ימי כוח בשבוע לרץ מרתון / אולטרה: <b>A ← B ← C</b> בסבב (בלי ימים קבועים – האפליקציה מראה מה הבא בתור). מומלץ: ראשון / שלישי / חמישי, ולא ביום לפני ריצה ארוכה או איכותית.</li>
+        <li>4 אימונים בסבב לרץ מרתון / אולטרה: <b>A ← B ← C ← D</b> (בלי ימים קבועים – האפליקציה מראה מה הבא בתור). מומלץ: <b>A ראשון, B שלישי, C חמישי, D מוצ״ש בבית</b>. את A/B/C לא ביום לפני ריצה ארוכה או איכותית.</li>
         <li><b>רגליים ותאומים:</b> אף פעם לא לכשל, בלי דרופים, RIR 2-3, מנוחה 2-3 דק׳, עלייה מהירה (אקספלוסיבית) וירידה בשליטה. המטרה: כוח וחוסן בלי עייפות שפוגעת בריצה.</li>
         <li><b>פלג עליון ובטן:</b> הסט האחרון RIR 0-1 (בדרופ – עד כשל טכני), מנוחה 1.5-2 דק׳.</li>
         <li>אין משקלי פתיחה מוכנים. בסשן הראשון של כל תרגיל בוחרים משקל שמתאים ל-RIR היעד, ומשם ההתקדמות מחושבת אוטומטית.</li></ul></div>`;
       prog.workouts.forEach(w => {
         h += `<div class="section-title">${esc(w.name)}</div><div class="card">` + guideTable(["תרגיל", "סטים × חזרות", "RIR"],
-          w.exercises.map(e => [esc(e.name) + (isLeg(e) ? " 🦵" : ""), runnerSetsText(e), esc(e.rir || "")])) + `</div>`;
+          w.exercises.map(e => [esc(e.name) + (isJump(e) ? " 🦶" : isLeg(e) ? " 🦵" : ""), runnerSetsText(e), esc(e.rir || "")])) + `</div>`;
       });
       h += `<div class="section-title">חימום והחזרות לרגל</div><div class="card g-text"><ul>
         <li>סקוואט: חימום 50% × 8 ואז 75% × 4. דדליפט: חימום 50% × 5 ואז 75% × 3. בשאר התרגילים עם חימום – סט אחד של כ-60% × 8.</li>
         <li>בולגרי, מכרע ועקבים ברגל אחת: החזרות הן לכל רגל, מתחילים מהרגל החלשה ורושמים אותה. בחתירה ביד אחת: הדרופ מיד על אותה יד, ואז עוברים ליד השנייה.</li>
         <li>הרמות עקבים: עצירה של 2 שנ׳ בנקודה התחתונה (מתיחה מלאה).</li></ul></div>`;
       h += `<div class="section-title">מחזור ושבועות מיוחדים</div><div class="card">` + guideTable(["שבועות", "מה עושים"], [
-        ["1-2", "סט אחד פחות בכל תרגיל רגליים (האפליקציה מורידה לבד). עליון כרגיל."],
+        ["1-2", "סט אחד פחות בכל תרגיל רגליים בחדר, וסט אחד פחות בכל קפיצה באימון הבית (האפליקציה מורידה לבד). עליון כרגיל."],
         ["3-6", "עבודה מלאה לפי התוכנית."],
-        ["7 (דילואד)", "בערך חצי מהסטים, בלי דרופים, 10% פחות משקל, RIR 3-4. המחזור באפליקציה קבוע: 6 שבועות + שבוע הורדה."]
+        ["7 (דילואד)", "בערך חצי מהסטים, בלי דרופים, 10% פחות משקל בחדר, RIR 3-4. באימון הבית – חצי מהסטים. המחזור באפליקציה קבוע: 6 שבועות + שבוע הורדה."]
       ], week == null ? -1 : (week <= 2 ? 0 : (week <= 6 ? 1 : 2))) +
-        `<p class="g-muted">שבוע ריצה כבד או שבוע תחרות (בכל שבוע במחזור): חותכים את הרגליים ל-1-2 סטים לתרגיל. בכל תרגיל: ⚙️ ״ערוך תרגיל / סטים״ ← שינוי להיום. פלג עליון אפשר להשאיר.</p>
+        `<p class="g-muted">שבוע ריצה כבד או שבוע תחרות (בכל שבוע במחזור): חותכים את הרגליים בחדר ל-1-2 סטים לתרגיל. אם במוצ״ש הייתה ריצה ארוכה או קשה – חצי מהקפיצות באימון D או מדלגים עליהן. בכל תרגיל: ⚙️ ״ערוך תרגיל / סטים״ ← שינוי להיום. פלג עליון אפשר להשאיר.</p>
         <button class="btn btn-sm btn-outline" onclick="openCycleModal()">📅 ניהול מחזור (קבע שבוע / מחזור חדש)</button></div>`;
       h += `<div class="section-title">התקדמות</div><div class="card g-text"><ul>
-        <li>פרוגרסיה כפולה לפי הסט הכבד הראשון: מעל הטווח ← מוסיפים קפיצה (מוט 5 ק״ג, משקולות 2, כבל 2.5, מכונה 5), בתוך הטווח ← אותו משקל ועוד חזרה, מתחת לטווח ← מורידים.</li>
+        <li>בחדר (A/B/C): פרוגרסיה כפולה לפי הסט הכבד הראשון: מעל הטווח ← מוסיפים קפיצה (מוט 5 ק״ג, משקולות 2, כבל 2.5, מכונה 5), בתוך הטווח ← אותו משקל ועוד חזרה, מתחת לטווח ← מורידים.</li>
         <li>ברגליים שומרים על RIR 2-3: אם הסט היה קשה מהיעד – לא מוסיפים משקל גם אם הגעת לחזרות.</li>
+        <li>באימון הבית (D, כ-30-35 דק׳): רושמים רק חזרות או שניות, בלי שדה משקל ובלי המלצת משקל. בתוך הטווח מוסיפים חזרה; בסוף הטווח – סט נוסף וחוזרים לתחילת הטווח. הקפיצות נשארות ביעד הקבוע (איכות, לא עומס) ולא נכנסות לפרוגרסיית המשקל של A/B/C.</li>
+        <li>ציוד ל-D: משקל גוף, מיני-בנד, ספה או כיסא. בלי משקולות, מכונות או ציוד חדר כושר.</li>
         <li>אימוני הורדה לא נחשבים בחישוב ההתקדמות.</li></ul></div>`;
       box.innerHTML = h;
     }
@@ -7229,6 +7356,7 @@
     migrateMainHiRepExtBayesV31();
     migrateHeavyPressV32();
     migrateMainCableCrunchV33();
+    migrateRunnerHomeDayV37();
     try { localStorage.removeItem(K("abTempoStage_v1")); } catch (e) {} // v16/v17 tempo stages retired in v18
     requestPersistentStorage();
     applySavedBackground();
