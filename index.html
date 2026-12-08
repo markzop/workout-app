@@ -1750,8 +1750,8 @@
       ];
       return { version: 1, workouts: [
         { id: "A", name: "אימון 1 – סקוואט + חזה + גב", desc: "סקוואט • בולגרי • עקבים ברגל אחת • חזה • חתירה • הרחקות • בטן", exercises: A },
-        { id: "B", name: "אימון 2 – דדליפט + משיכה + ידיים", desc: "דדליפט • עקבים בישיבה • פולי עליון • חזה בשיפוע • יד קדמית ואחורית • בטן", exercises: B },
-        { id: "C", name: "אימון 3 – חד-רגלי + כתפיים", desc: "מכרע • היפ תראסט • עקבים כבד • חתירה ביד אחת • כתפיים • פייס פול • פטישים • בטן", exercises: C },
+        { id: "B", name: "אימון 2 – חד-רגלי + כתפיים", desc: "מכרע • היפ תראסט • עקבים כבד • חתירה ביד אחת • כתפיים • פייס פול • פטישים • בטן", exercises: C },
+        { id: "C", name: "אימון 3 – דדליפט + משיכה + ידיים", desc: "דדליפט • עקבים בישיבה • פולי עליון • חזה בשיפוע • יד קדמית ואחורית • בטן", exercises: B },
         { id: "D", name: "אימון 4 – בית (מוצ״ש)", desc: "קפיצות • מיני-בנד • המסטרינג • פלאנק • דד באג · כ-30-35 דק׳ בבית", exercises: D }
       ], accessories: [], accessoryByDay: [null, null, null, null, null, null] };
     })();
@@ -6406,6 +6406,76 @@
       }
       return true;
     }
+    // v38: Ohad only – swap the content of workout 2 (B) and workout 3 (C). Slot ids and the "אימון 2/3" numbers stay.
+    // Exercise logs are stored by exercise name, so they follow the exercise. Stored sessions keep the workout id,
+    // which now holds the same exercises it had when the session was recorded only if we also swap session ids B↔C.
+    function runnerOrdinalName(name, n) {
+      const m = /^(\s*אימון\s*)\d+(\s*[–—-]\s*)(.*)$/.exec(name || "");
+      if (!m) return name;
+      return m[1] + n + m[2] + m[3];
+    }
+    function swapRunnerBCInProgram(prog) {
+      if (!prog || !Array.isArray(prog.workouts)) return false;
+      const b = prog.workouts.find(w => w && w.id === "B");
+      const c = prog.workouts.find(w => w && w.id === "C");
+      if (!b || !c) return false;
+      const be = b.exercises, ce = c.exercises;
+      b.exercises = ce; c.exercises = be;
+      const bn = b.name, cn = c.name;
+      b.name = runnerOrdinalName(cn, 2);
+      c.name = runnerOrdinalName(bn, 3);
+      const bd = b.desc, cd = c.desc;
+      b.desc = cd; c.desc = bd;
+      return true;
+    }
+    function runnerBCOldOrder(prog) {
+      if (!prog || !Array.isArray(prog.workouts)) return false;
+      const names = id => {
+        const w = prog.workouts.find(x => x && x.id === id);
+        return w && Array.isArray(w.exercises) ? w.exercises.map(e => (e && (e.origName || e.name)) || "") : [];
+      };
+      return names("B").includes("דדליפט עם מוט") && names("C").includes("מכרע לאחור עם משקולות");
+    }
+    function swapBCId(id) { return id === "B" ? "C" : (id === "C" ? "B" : id); }
+    function swapRunnerBCSessions(list) {
+      if (!Array.isArray(list)) return;
+      list.forEach(x => {
+        if (!x || typeof x !== "object") return;
+        if (x.workout === "B" || x.workout === "C") x.workout = swapBCId(x.workout);
+        if (Array.isArray(x.sessions)) swapRunnerBCSessions(x.sessions);
+      });
+    }
+    function migrateRunnerSwapBCV38() {
+      if (!isRunnerProfile()) return;
+      try {
+        const data = getData();
+        if (data.runnerSwapBCV38) return;
+        // Only swap a stored program that is still in the old order (slot B = deadlift, slot C = reverse lunge).
+        // A fresh profile already stores the new built-in program, and no stored program falls back to it.
+        if (data.program && runnerBCOldOrder(data.program)) {
+          const prog = normalizeProgram(data.program);
+          if (prog && swapRunnerBCInProgram(prog)) data.program = normalizeProgram(prog) || prog;
+        }
+        if (data.programPrev && data.programPrev.program && runnerBCOldOrder(data.programPrev.program)) {
+          const prev = normalizeProgram(data.programPrev.program);
+          if (prev && swapRunnerBCInProgram(prev)) data.programPrev.program = normalizeProgram(prev) || prev;
+        }
+        swapRunnerBCSessions(data.sessions);
+        swapRunnerBCSessions(data.deletedMarks);
+        try {
+          const raw = localStorage.getItem(SESSION_ORDER_KEY);
+          const o = raw ? JSON.parse(raw) : null;
+          if (o && o.orders && (o.orders["w:B"] || o.orders["w:C"])) {
+            const b = o.orders["w:B"], c = o.orders["w:C"];
+            if (c) o.orders["w:B"] = c; else delete o.orders["w:B"];
+            if (b) o.orders["w:C"] = b; else delete o.orders["w:C"];
+            localStorage.setItem(SESSION_ORDER_KEY, JSON.stringify(o));
+          }
+        } catch (e) {}
+        data.runnerSwapBCV38 = true;
+        saveData(data);
+      } catch (e) { console.warn("runner B/C swap migration failed", e); }
+    }
     // v37: add Saturday-night home day D to Ohad's existing program. A/B/C (and their logs) stay as they are.
     function migrateRunnerHomeDayV37() {
       if (!isRunnerProfile()) return;
@@ -7000,7 +7070,8 @@
       const key = PROFILE_DEFAULTS.p4.prefix + "workoutData_v1";
       if (lsGet(key) == null) {
         const data = { logs: {}, sessions: [], program: normalizeProgram(JSON.parse(JSON.stringify(RUNNER_PROGRAM))),
-          programSource: RUNNER_PROGRAM_ID, cycle: { start: toDateKey(cycleStartSunday()), num: 1 } };
+          programSource: RUNNER_PROGRAM_ID, cycle: { start: toDateKey(cycleStartSunday()), num: 1 },
+          runnerHomeDayV37: true, runnerSwapBCV38: true }; // new profile: already on the swapped A/B/C/D program
         try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) { showToast("אין מקום באחסון"); }
       }
     }
@@ -7241,7 +7312,7 @@
       const isLeg = e => RUNNER_LEG_NAMES.includes(e.origName || e.name);
       const isJump = e => isRunnerJumpDef(e);
       let h = `<div class="section-title">הרעיון</div><div class="card g-text"><ul>
-        <li>4 אימונים בסבב לרץ מרתון / אולטרה: <b>A ← B ← C ← D</b> (בלי ימים קבועים – האפליקציה מראה מה הבא בתור). מומלץ: <b>A ראשון, B שלישי, C חמישי, D מוצ״ש בבית</b>. את A/B/C לא ביום לפני ריצה ארוכה או איכותית.</li>
+        <li>4 אימונים בסבב לרץ מרתון / אולטרה: <b>A ← B ← C ← D</b> (בלי ימים קבועים – האפליקציה מראה מה הבא בתור). מומלץ: <b>A ראשון, B (חד-רגלי + כתפיים) שלישי, C (דדליפט + משיכה + ידיים) חמישי, D מוצ״ש בבית</b>. את A/B/C לא ביום לפני ריצה ארוכה או איכותית.</li>
         <li><b>רגליים ותאומים:</b> אף פעם לא לכשל, בלי דרופים, RIR 2-3, מנוחה 2-3 דק׳, עלייה מהירה (אקספלוסיבית) וירידה בשליטה. המטרה: כוח וחוסן בלי עייפות שפוגעת בריצה.</li>
         <li><b>פלג עליון ובטן:</b> הסט האחרון RIR 0-1 (בדרופ – עד כשל טכני), מנוחה 1.5-2 דק׳.</li>
         <li>אין משקלי פתיחה מוכנים. בסשן הראשון של כל תרגיל בוחרים משקל שמתאים ל-RIR היעד, ומשם ההתקדמות מחושבת אוטומטית.</li></ul></div>`;
@@ -7357,6 +7428,7 @@
     migrateHeavyPressV32();
     migrateMainCableCrunchV33();
     migrateRunnerHomeDayV37();
+    migrateRunnerSwapBCV38();
     try { localStorage.removeItem(K("abTempoStage_v1")); } catch (e) {} // v16/v17 tempo stages retired in v18
     requestPersistentStorage();
     applySavedBackground();
